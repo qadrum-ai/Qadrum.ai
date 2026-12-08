@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Qadrum.ai — AI Video & Şəkil Redaktor (CapCut FX)</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0f1320;
+      --surface-2: #161c2e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6ff;
+      --muted: #9aa5c4;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --grad: linear-gradient(135deg, #3b82f6 0%, #22d3ee 55%, #34d399 100%);
+      --grad-btn: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 9, 15, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-name { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand-name span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .limit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .limit-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+
+    .limit-pill.empty .limit-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .limit-pill.pro { border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.12); }
+    .limit-pill.admin { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+    .limit-pill.admin .limit-dot { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-pro {
+      background: var(--grad-btn);
+      color: #fff;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-admin-top {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      padding: 8px 13px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .btn-white { background: #fff; color: #090d16; padding: 13px 24px; font-size: 14.5px; border-radius: 14px; }
+    .btn-outline { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); padding: 10px 14px; font-size: 13px; border-radius: 12px; }
+    .btn-primary { background: var(--grad-btn); color: #fff; padding: 13px 20px; font-size: 14.5px; border-radius: 14px; width: 100%; box-shadow: 0 10px 26px rgba(6, 182, 212, 0.25); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-success { background: var(--green); color: #032217; padding: 11px 18px; border-radius: 12px; font-size: 14px; width: 100%; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero { text-align: center; max-width: 740px; margin: 0 auto 24px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #bfdbfe;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: clamp(26px, 5.5vw, 44px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
+    .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 14.5px; max-width: 600px; margin: 0 auto; }
+
+    .upload-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 34px 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(22, 28, 46, 0.75), rgba(15, 19, 32, 0.92));
+      border: 2px dashed rgba(255, 255, 255, 0.16);
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .upload-card.dragover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.08); }
+
+    .upload-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 25px;
+    }
+
+    .upload-card h2 { font-size: 20px; margin-bottom: 6px; }
+    .upload-card p { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+    .upload-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .studio { display: none; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+    .studio.active { display: grid; }
+    @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 16px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .panel-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    .preview-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #03050a;
+      border: 1px solid var(--border);
+      user-select: none;
+      touch-action: none;
+      transition: aspect-ratio 0.2s ease, max-width 0.2s ease;
+    }
+
+    .preview-wrap.ratio-1-1 { max-width: 380px; aspect-ratio: 1 / 1; }
+    .preview-wrap.ratio-16-9 { max-width: 100%; aspect-ratio: 16 / 9; }
+
+    #previewCanvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: #090d16;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .tag-label {
+      position: absolute;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(7, 9, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .tag-before { left: 10px; color: #cbd5e1; }
+    .tag-after { right: 10px; color: var(--cyan); }
+
+    .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .meta-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px; text-align: center; }
+    .meta-box span { display: block; font-size: 11px; color: var(--muted); }
+    .meta-box strong { font-size: 12px; color: var(--text); }
+
+    .ultra-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .ultra-bar strong { color: #e0f2fe; display: block; font-size: 13px; }
+    .ultra-bar span { color: var(--muted); font-size: 11px; }
+
+    .ultra-btn {
+      background: var(--grad-btn);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ultra-btn.active { background: var(--green); color: #032217; }
+
+    .editor-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .ed-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 2px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .ed-tab.active {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .ed-pane { display: none; }
+    .ed-pane.active { display: block; }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      margin-top: 6px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn strong { display: block; font-size: 12px; margin-bottom: 1px; }
+    .chip-btn span { font-size: 10px; color: var(--muted); font-weight: 500; }
+    .chip-btn.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.14); color: #fff; }
+
+    .color-swatch-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+
+    .swatch-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+    .swatch-btn.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.14); }
+
+    .slider-group { margin-bottom: 12px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .slider-top span:last-child { color: var(--cyan); font-weight: 700; }
+
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cyan); }
+
+    .obj-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .obj-info { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .obj-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .progress-wrap { display: none; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .progress-wrap.active { display: block; }
+    .progress-bar-bg { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--grad); transition: width 0.12s linear; }
+
+    .download-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      text-align: center;
+    }
+    .download-box.active { display: block; }
+    .download-box p { font-size: 13px; color: #a7f3d0; margin-bottom: 10px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding: 18px 16px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .footer-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .link-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 10px; font-size: 12px; cursor: pointer; }
+    .link-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #101524;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 22px 18px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 5;
+    }
+
+    .modal h3 { font-size: 19px; margin-bottom: 6px; padding-right: 36px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .pro-list { list-style: none; margin-bottom: 14px; display: grid; gap: 7px; font-size: 13px; }
+
+    .price-box {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .price-box strong { font-size: 19px; color: var(--cyan); }
+
+    .pay-note {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .code-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .code-row .input-field { margin-bottom: 0; flex: 1; }
+
+    .input-field, textarea.input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--cyan); }
+
+    .field-label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn { border: none; background: transparent; color: var(--muted); padding: 8px 6px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .error-msg { color: #fca5a5; font-size: 12.5px; margin-bottom: 10px; display: none; }
+    .admin-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .stat-card span { display: block; font-size: 11px; color: var(--muted); }
+    .stat-card strong { font-size: 15px; color: var(--text); }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 6px 6px 0;
+    }
+    .code-chip button { border: none; background: transparent; color: #fca5a5; cursor: pointer; font-weight: 800; font-size: 13px; }
+
+    .stack { display: grid; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #141b2f;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand" id="brandLogo" title="Qadrum.ai">
+        <div class="brand-icon" id="uiBrandLetter">Q</div>
+        <div class="brand-name" id="uiBrandName">Qadrum<span>.ai</span></div>
+      </div>
+
+      <div class="nav-right">
+        <div class="limit-pill" id="limitPill">
+          <span class="limit-dot"></span>
+          <span id="limitText">Pulsuz limit: 2 / 2</span>
+        </div>
+        <button class="btn btn-pro" id="proBtn">Pro-ya keç</button>
+        <button class="btn btn-admin-top hidden" id="adminPanelBtn">⚙️ Admin Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="heroSection">
+      <div class="hero-badge" id="uiHeroBadge">⚡ Qadrum.ai Studio • Ultra Keyfiyyət + CapCut FX & Speed Ramp</div>
+      <h1 id="uiHeroTitle">Video və şəkillərini <span class="grad">kristal təmiz</span> keyfiyyətdə paylaş</h1>
+      <p id="uiHeroDesc">
+        Ultra Keyfiyyət filtri, CapCut Beat Shake & Flash effektləri, Speed Ramp, dinamik Reels/TikTok başlıqları, kadr formatları və obyekt silmə hamısı bir yerdə.
+      </p>
+    </section>
+
+    <section class="upload-card" id="uploadCard">
+      <div class="upload-icon">⬆</div>
+      <h2 id="uiUploadTitle">Video və ya şəkil seç</h2>
+      <p id="uiUploadSub">MP4, MOV, WebM, JPG, PNG, WebP dəstəklənir • Brauzerdə təhlükəsiz emal</p>
+      <input type="file" id="fileInput" accept="video/*,image/*" class="hidden" />
+      <div class="upload-actions">
+        <button class="btn btn-white" id="chooseFileBtn">🎬 Video / Şəkil Seç</button>
+        <button class="btn btn-outline" id="demoVideoBtn">✨ Demo Video</button>
+        <button class="btn btn-outline" id="demoPhotoBtn">🖼️ Demo Şəkil</button>
+      </div>
+    </section>
+
+    <section class="studio" id="studioSection">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title" id="studioPanelTitle">🎬 Canlı Müqayisə & Redaktor</div>
+          <button class="link-btn" id="changeVideoBtn">Yeni fayl</button>
+        </div>
+
+        <div class="preview-wrap" id="previewWrap">
+          <canvas id="previewCanvas" width="540" height="960"></canvas>
+          <span class="tag-label tag-before">Əvvəl</span>
+          <span class="tag-label tag-after">Qadrum AI</span>
+          <div class="compare-line" id="compareLine"></div>
+          <div class="compare-handle" id="compareHandle">⇆</div>
+        </div>
+
+        <div class="player-controls" id="mediaControlsRow">
+          <button class="btn btn-outline" id="playPauseBtn" style="padding: 8px 14px; font-size: 12.5px;">⏸ Dayandır</button>
+          <span style="font-size: 11.5px; color: var(--muted);" id="previewHint">Sürüşdürərək fərqi yoxla</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span>Format / Bucaq</span>
+            <strong id="metaRes">9:16 • 0°</strong>
+          </div>
+          <div class="meta-box">
+            <span>Rampa / Sürət</span>
+            <strong id="metaSpeedZoom">1.0x • 100%</strong>
+          </div>
+          <div class="meta-box">
+            <span>CapCut FX / Silmə</span>
+            <strong id="metaObjCount">Təbii • 0 zona</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ultra-bar">
+          <div>
+            <strong>💎 Ultra Keyfiyyət Filtrləri (4K Clarity / Studio Master)</strong>
+            <span>Mikro-kontrast, aydınlıq, rəng dəqiqliyi və 10 Mbps ixrac</span>
+          </div>
+          <button type="button" class="ultra-btn active" id="ultraBoostToggleBtn">✨ Ultra Aktiv</button>
+        </div>
+
+        <div class="editor-tabs">
+          <button class="ed-tab active" data-edtab="edColor">🎨 Filtr</button>
+          <button class="ed-tab" data-edtab="edCapcut">⚡ CapCut</button>
+          <button class="ed-tab" data-edtab="edAdjust">🎛️ Ayar</button>
+          <button class="ed-tab" data-edtab="edAi">🤖 AI</button>
+          <button class="ed-tab" data-edtab="edErase">🧹 Sil</button>
+        </div>
+
+        <!-- TAB 1: COLOR & FILTERS -->
+        <div class="ed-pane active" id="edColor">
+          <div class="section-label">Rəng Effektləri</div>
+          <div class="color-swatch-row" id="colorEffectRow">
+            <button type="button" class="swatch-btn active" data-ceffect="none">
+              <span class="swatch-dot" style="background: linear-gradient(135deg,#94a3b8,#e2e8f0);"></span>
+              Təbii
+            </button>
+            <button type="button" class="swatch-btn" data-ceffect="teal_orange">
+              <span class="swatch-dot" style="background: linear-gradient(135deg,#06b6d4,#f97316);"></span>
+              Teal/Oran
+            </button>
+            <button type="button" class="swatch-btn" data-ceffect="cyber_neon">
+              <span class="swatch-dot" style="background: linear-gradient(135deg,#8b5cf6,#22d3ee);"></span>
+              Neon AI
+            </button>
+            <button type="button" class="swatch-btn" data-ceffect="warm_gold">
+              <span class="swatch-dot" style="background: linear-gradient(135deg,#f59e0b,#ef4444);"></span>
+              Qızılı
+            </button>
+            <button type="button" class="swatch-btn" data-ceffect="cool_cinema">
+              <span class="swatch-dot" style="background: linear-gradient(135deg,#1d4ed8,#38bdf8);"></span>
+              Kino Soyuq
+            </button>
+          </div>
+
+          <div class="section-label">Yüksək Keyfiyyət & Studio Filtrlər</div>
+          <div class="grid-3" id="filterRow">
+            <button type="button" class="chip-btn active" data-filter="ultra_4k">
+              <strong>💎 Ultra Clarity</strong>
+              <span>Maks. kəskinlik</span>
+            </button>
+            <button type="button" class="chip-btn" data-filter="studio_pro">
+              <strong>🎬 Studio Master</strong>
+              <span>Rec.709 + HDR</span>
+            </button>
+            <button type="button" class="chip-btn" data-filter="vivid">
+              <strong>Canlı Pro</strong>
+              <span>Dərin rənglər</span>
+            </button>
+            <button type="button" class="chip-btn" data-filter="noir">
+              <strong>B&W Contrast</strong>
+              <span>Ağ-qara kino</span>
+            </button>
+            <button type="button" class="chip-btn" data-filter="vintage">
+              <strong>Retro 35mm</strong>
+              <span>İsti film</span>
+            </button>
+            <button type="button" class="chip-btn" data-filter="matte">
+              <strong>Matte Fade</strong>
+              <span>Yumşaq kölgə</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: CAPCUT FX, SPEED RAMP, RATIO & TITLES -->
+        <div class="ed-pane" id="edCapcut">
+          <div class="section-label">📐 Kadr Formatı (Aspect Ratio)</div>
+          <div class="grid-3" id="ratioRow">
+            <button type="button" class="chip-btn active" data-ratio="9:16">
+              <strong>9:16 Reels</strong>
+              <span>TikTok / Shorts</span>
+            </button>
+            <button type="button" class="chip-btn" data-ratio="1:1">
+              <strong>1:1 Kvadrat</strong>
+              <span>Instagram Post</span>
+            </button>
+            <button type="button" class="chip-btn" data-ratio="16:9">
+              <strong>16:9 Geniş</strong>
+              <span>YouTube HD</span>
+            </button>
+          </div>
+
+          <div class="section-label">💥 Beat / Bass Shake & Flash Effektləri</div>
+          <div class="grid-3" id="beatFxRow">
+            <button type="button" class="chip-btn active" data-beatfx="none">
+              <strong>Yoxdur</strong>
+              <span>Sakit kadr</span>
+            </button>
+            <button type="button" class="chip-btn" data-beatfx="bass_shake">
+              <strong>💥 Bass Shake</strong>
+              <span>Ritm titrəməsi</span>
+            </button>
+            <button type="button" class="chip-btn" data-beatfx="white_flash">
+              <strong>⚡ White Flash</strong>
+              <span>Ağ parıltı vuruşu</span>
+            </button>
+            <button type="button" class="chip-btn" data-beatfx="drift_combo">
+              <strong>🔥 Drift Combo</strong>
+              <span>Shake + Flash + RGB</span>
+            </button>
+            <button type="button" class="chip-btn" data-beatfx="rgb_glitch">
+              <strong>🌈 RGB Glitch</strong>
+              <span>Rəng ayrılması</span>
+            </button>
+            <button type="button" class="chip-btn" data-beatfx="zoom_punch">
+              <strong>🎯 Beat Zoom</strong>
+              <span>Ritmlə yaxınlaşma</span>
+            </button>
+          </div>
+
+          <div class="two-col">
+            <div class="slider-group">
+              <div class="slider-top">
+                <span>Ritm (BPM)</span>
+                <span id="bpmVal">128 BPM</span>
+              </div>
+              <input type="range" id="bpmSlider" min="60" max="180" value="128" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-top">
+                <span>Effekt Gücü</span>
+                <span id="fxIntensityVal">75%</span>
+              </div>
+              <input type="range" id="fxIntensitySlider" min="10" max="100" value="75" />
+            </div>
+          </div>
+
+          <div class="section-label" id="speedRampLabel">🏎️ Speed Ramp (Dinamik Sürət)</div>
+          <div class="grid-4" id="speedRampRow">
+            <button type="button" class="chip-btn active" data-ramp="normal">
+              <strong>Normal</strong>
+              <span>Sabit</span>
+            </button>
+            <button type="button" class="chip-btn" data-ramp="drift">
+              <strong>🏎️ Drift</strong>
+              <span>Sürət→Yavaş</span>
+            </button>
+            <button type="button" class="chip-btn" data-ramp="flash_cut">
+              <strong>⚡ Flash</strong>
+              <span>Yavaş→Partla</span>
+            </button>
+            <button type="button" class="chip-btn" data-ramp="smooth_slow">
+              <strong>🌊 Slow-Mo</strong>
+              <span>0.6x axıcı</span>
+            </button>
+          </div>
+
+          <div class="section-label">✍️ CapCut Mətn & Alt-Yazı Şablonları</div>
+          <label class="toggle-row">
+            <span>Dinamik Başlıq / Alt-Yazı Aktiv</span>
+            <input type="checkbox" id="aiCaptionToggle" />
+          </label>
+          <input type="text" id="aiCaptionText" class="input-field" placeholder="Məs: QADRUM DRIFT • BAKU" value="QADRUM AI • ULTRA HD" />
+
+          <div class="grid-4" id="captionStyleRow">
+            <button type="button" class="chip-btn active" data-capstyle="reels_bold">
+              <strong>🔥 Reels</strong>
+              <span>Sarı-Ağ qalın</span>
+            </button>
+            <button type="button" class="chip-btn" data-capstyle="neon_glow">
+              <strong>💎 Neon</strong>
+              <span>Parlaq Cyan</span>
+            </button>
+            <button type="button" class="chip-btn" data-capstyle="cinema_sub">
+              <strong>🎬 Kino</strong>
+              <span>Təmiz alt-yazı</span>
+            </button>
+            <button type="button" class="chip-btn" data-capstyle="drift_badge">
+              <strong>🏁 Drift</strong>
+              <span>Qırmızı xətt</span>
+            </button>
+          </div>
+
+          <div class="grid-3" id="captionPosRow">
+            <button type="button" class="chip-btn" data-cappos="top"><strong>Yuxarı</strong></button>
+            <button type="button" class="chip-btn" data-cappos="center"><strong>Mərkəz</strong></button>
+            <button type="button" class="chip-btn active" data-cappos="bottom"><strong>Aşağı</strong></button>
+          </div>
+        </div>
+
+        <!-- TAB 3: ADJUSTMENTS -->
+        <div class="ed-pane" id="edAdjust">
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>AI Kəskinlik / Ultra Aydınlıq</span>
+              <span id="sharpVal">78%</span>
+            </div>
+            <input type="range" id="sharpSlider" min="0" max="100" value="78" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Parlaqlıq (Brightness)</span>
+              <span id="brightVal">103%</span>
+            </div>
+            <input type="range" id="brightSlider" min="60" max="140" value="103" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Kontrast (Contrast)</span>
+              <span id="conVal">+18%</span>
+            </div>
+            <input type="range" id="conSlider" min="-20" max="50" value="18" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Doyğunluq (Saturation)</span>
+              <span id="satVal">+22%</span>
+            </div>
+            <input type="range" id="satSlider" min="-30" max="60" value="22" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Vinyetka (Vignette)</span>
+              <span id="vigVal">15%</span>
+            </div>
+            <input type="range" id="vigSlider" min="0" max="80" value="15" />
+          </div>
+
+          <div class="grid-2">
+            <button type="button" class="btn btn-outline" id="rotate90Btn">↻ 90° Fırlat</button>
+            <button type="button" class="btn btn-outline" id="flipHBtn">⇄ Üfüqi Çevir</button>
+          </div>
+
+          <button type="button" class="btn btn-outline" id="resetAdjustBtn" style="width: 100%;">↩ Ayarları Sıfırla</button>
+        </div>
+
+        <!-- TAB 4: AI EDITOR -->
+        <div class="ed-pane" id="edAi">
+          <div class="section-label">AI Avto-Rejimlər (1 Kliklə Hazırla)</div>
+          <div class="grid-2">
+            <button type="button" class="chip-btn" id="aiAutoEnhanceBtn">
+              <strong>💎 Ultra Keyfiyyət</strong>
+              <span>Maks. aydınlıq + rəng</span>
+            </button>
+            <button type="button" class="chip-btn" id="aiDriftPresetBtn">
+              <strong>🏎️ Drift Edit Paketi</strong>
+              <span>Beat FX + Ramp + Başlıq</span>
+            </button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>AI Smart Zoom (Yaxınlaşdırma)</span>
+              <span id="zoomVal">100%</span>
+            </div>
+            <input type="range" id="zoomSlider" min="100" max="145" value="100" />
+          </div>
+
+          <div class="slider-group" id="speedSliderGroup">
+            <div class="slider-top">
+              <span>Əsas Oynatma / İxrac Sürəti</span>
+              <span id="speedVal">1.0x</span>
+            </div>
+            <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Anti-Compression Bitreyt Kilidi (10 Mbps)</span>
+            <input type="checkbox" id="bitrateToggle" checked />
+          </label>
+        </div>
+
+        <!-- TAB 5: OBJECT REMOVAL -->
+        <div class="ed-pane" id="edErase">
+          <div class="obj-box">
+            <div class="obj-info" id="objStatusText">
+              <strong>Obyekt Silmə Rejimi:</strong> "Silmə Fırçasını Aç" düyməsinə bas, sonra video və ya şəkil üzərində silmək istədiyin obyektin/loqonun üzərindən sürüşdür.
+            </div>
+            <div class="slider-group" style="margin-bottom: 10px;">
+              <div class="slider-top">
+                <span>Fırça Ölçüsü</span>
+                <span id="brushSizeVal">28px</span>
+              </div>
+              <input type="range" id="brushSizeSlider" min="12" max="65" value="28" />
+            </div>
+            <div class="obj-actions">
+              <button type="button" class="btn btn-outline" id="toggleBrushBtn">🖌️ Silmə Fırçasını Aç</button>
+              <button type="button" class="btn btn-outline" id="clearObjectsBtn">🗑️ Silinən Zonaları Təmizlə</button>
+            </div>
+          </div>
+          <p style="font-size: 11.5px; color: var(--muted);">
+            * Seçdiyin zonalar real vaxtda AI yumşaq doldurma maskası ilə təmizlənir və ixraca tətbiq edilir.
+          </p>
+        </div>
+
+        <label class="toggle-row" style="margin-top: 8px;">
+          <span>Su nişanını sil (Pro / Admin)</span>
+          <input type="checkbox" id="noWatermarkToggle" />
+        </label>
+
+        <button class="btn btn-primary" id="exportBtn" style="margin-top: 6px;">
+          🚀 Ultra Keyfiyyətdə İxrac Et
+        </button>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div style="display: flex; justify-content: space-between; font-size: 13px;">
+            <span id="progressStatus">Emal olunur...</span>
+            <strong id="progressPct">0%</strong>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="download-box" id="downloadBox">
+          <p id="downloadSuccessMsg">✅ Hazırdır və yükləməyə hazırdır!</p>
+          <a id="downloadLink" class="btn btn-success" download="qadrum_optimized.webm">
+            ⬇ Faylı Yüklə
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="uiFooterText">© 2026 Qadrum.ai — AI Video & Photo Studio</div>
+    <div class="footer-actions">
+      <button class="link-btn" id="resetDemoBtn">Limiti sıfırla (Demo)</button>
+      <button class="link-btn" id="footerAdminBtn">🔒 Admin</button>
+    </div>
+  </footer>
+
+  <video id="sourceVideo" playsinline muted loop crossorigin="anonymous" class="hidden"></video>
+
+  <!-- PRO MODAL -->
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <button class="modal-close" data-close="proModal">✕</button>
+      <h3 id="proModalTitle">Qadrum.ai Pro-ya keç</h3>
+      <p id="proModalDesc">
+        Limitsiz video və şəkil ixracı, su nişansız yükləmə, CapCut FX, Ultra Keyfiyyət filtri və obyekt silmə alətləri əldə et.
+      </p>
+      <ul class="pro-list">
+        <li>✅ Limitsiz video və şəkil optimallaşdırması</li>
+        <li>✅ Su nişanının tam silinməsi</li>
+        <li>✅ CapCut Beat Shake, Flash, Speed Ramp & Mətn şablonları</li>
+        <li>✅ Ultra Keyfiyyət filtri və 10 Mbps ixrac</li>
+      </ul>
+      <div class="price-box">
+        <div>
+          <div style="font-size: 12px; color: var(--muted);">Abunəlik Qiyməti</div>
+          <div style="font-size: 12px; color: #a7f3d0;">Aktivasiya kodu ilə dərhal açılır</div>
+        </div>
+        <strong id="proPriceDisplay">5 AZN</strong>
+      </div>
+      <div class="pay-note" id="proPaymentNote"></div>
+      <div class="stack" style="margin-bottom: 12px;">
+        <a id="proCheckoutLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">💳 İndi Ödəniş Et</a>
+        <a id="proWhatsappBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">💬 WhatsApp ilə Əlaqə / Ödəniş</a>
+        <a id="proTelegramBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">✈️ Telegram ilə Əlaqə / Ödəniş</a>
+      </div>
+      <label class="field-label">Aktivasiya Kodun Var? (Ödənişdən sonra daxil et)</label>
+      <div class="code-row">
+        <input type="text" id="proCodeInput" class="input-field" placeholder="Məs: QADRUM2026" />
+        <button class="btn btn-success" id="proCodeApplyBtn" style="width: auto; padding: 10px 16px;">Aç</button>
+      </div>
+      <div class="error-msg" id="proCodeError">Kod yanlışdır və ya aktiv deyil.</div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal">
+      <button class="modal-close" data-close="adminLoginModal">✕</button>
+      <h3>🔒 Admin Girişi</h3>
+      <p>Qadrum.ai tam idarəetmə panelinə daxil olmaq üçün şifrəni yaz.</p>
+      <input type="password" id="adminPassInput" class="input-field" placeholder="Admin şifrəsi..." />
+      <div class="error-msg" id="adminError">Şifrə yanlışdır. Yenidən cəhd et.</div>
+      <button class="btn btn-primary" id="adminLoginSubmit">Daxil ol</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal">
+      <button class="modal-close" data-close="adminPanelModal">✕</button>
+      <h3>👑 Tam Admin İdarəetməsi</h3>
+      <p>Qiyməti, limitləri, ödəniş məlumatlarını, WhatsApp/Telegram əlaqəsini və aktivasiya kodlarını buradan dəyiş.</p>
+
+      <div class="admin-stats">
+        <div class="stat-card"><span>Status</span><strong style="color: #fde68a;">Admin Aktiv</strong></div>
+        <div class="stat-card"><span>İstifadə olunan limit</span><strong id="adminUsedStat">0 / 2</strong></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="tabPrice">💰 Qiymət & Ödəniş</button>
+        <button class="tab-btn" data-tab="tabApp">🎛️ Tətbiq & Kod</button>
+        <button class="tab-btn" data-tab="tabText">✍️ Mətn & Hesab</button>
+      </div>
+
+      <div class="tab-pane active" id="tabPrice">
+        <div class="two-col">
+          <div><label class="field-label">Qiymət (məs: 5 və ya 7.99)</label><input type="text" id="cfgPrice" class="input-field" /></div>
+          <div><label class="field-label">Valyuta / Müddət</label><input type="text" id="cfgCurrency" class="input-field" placeholder="AZN və ya $ / ay" /></div>
+        </div>
+        <label class="field-label">Ödəniş Linki (Lemon Squeezy / Gumroad / Epoint və s.)</label>
+        <input type="text" id="cfgCheckoutUrl" class="input-field" placeholder="https://..." />
+        <div class="two-col">
+          <div><label class="field-label">WhatsApp Nömrəsi (rəqəmlə)</label><input type="text" id="cfgWhatsapp" class="input-field" placeholder="994501234567" /></div>
+          <div><label class="field-label">Telegram (@username və ya link)</label><input type="text" id="cfgTelegram" class="input-field" placeholder="@qadrum_ai və ya t.me/..." /></div>
+        </div>
+        <label class="field-label">Kart / m10 / Ödəniş Təlimatı</label>
+        <textarea id="cfgPayNote" rows="3" class="input-field" placeholder="Kart/m10 nömrəsi və ya ödəniş qeydi..."></textarea>
+        <button class="btn btn-primary" id="saveAllSettingsBtn">💾 Dəyişiklikləri Yadda Saxla</button>
+      </div>
+
+      <div class="tab-pane" id="tabApp">
+        <div class="two-col">
+          <div><label class="field-label">Pulsuz Limit (İxrac Sayı)</label><input type="number" id="cfgFreeLimit" min="0" max="100" class="input-field" /></div>
+          <div><label class="field-label">Su Nişanı Mətni</label><input type="text" id="cfgWatermarkText" class="input-field" /></div>
+        </div>
+        <div class="two-col">
+          <div><label class="field-label">Varsayılan Kəskinlik (%)</label><input type="number" id="cfgSharp" min="0" max="100" class="input-field" /></div>
+          <div><label class="field-label">Varsayılan Rəng (%)</label><input type="number" id="cfgSat" min="-30" max="60" class="input-field" /></div>
+        </div>
+        <label class="field-label">Aktivasiya Kodları (Müştərilər Pro açmaq üçün yazır)</label>
+        <div class="code-row">
+          <input type="text" id="newCodeInput" class="input-field" placeholder="Yeni kod (məs: VIP2026)" />
+          <button class="btn btn-outline" id="addCodeBtn" style="padding: 10px 14px;">+ Əlavə et</button>
+        </div>
+        <div id="codesListBox" style="margin-bottom: 12px;"></div>
+        <button class="btn btn-primary" id="saveAllSettingsBtn2">💾 Dəyişiklikləri Yadda Saxla</button>
+      </div>
+
+      <div class="tab-pane" id="tabText">
+        <label class="field-label">Ana Başlıq (Hero H1)</label>
+        <input type="text" id="cfgHeroTitle" class="input-field" />
+        <label class="field-label">Alt Mətn (Hero Təsvir)</label>
+        <textarea id="cfgHeroDesc" rows="2" class="input-field"></textarea>
+        <label class="field-label">Yükləmə Kartı Başlığı</label>
+        <input type="text" id="cfgUploadTitle" class="input-field" />
+        <label class="field-label">Yeni Admin Şifrəsi</label>
+        <input type="text" id="cfgAdminPass" class="input-field" />
+        <div class="stack" style="margin-top: 6px;">
+          <button class="btn btn-primary" id="saveAllSettingsBtn3">💾 Dəyişiklikləri Yadda Saxla</button>
+          <button class="btn btn-outline" id="adminResetLimitBtn">🔄 İstifadəçi limitini sıfırla</button>
+          <button class="btn btn-outline" id="adminToggleProBtn">💎 Demo Pro rejimini dəyiş</button>
+          <button class="btn btn-outline" id="factoryResetBtn">♻️ Bütün Admin ayarlarını sıfırla</button>
+          <button class="btn btn-outline" id="adminLogoutBtn" style="border-color: rgba(239,68,68,0.45); color: #fca5a5;">🚪 Admin rejimindən çıx</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "qadrum_admin_config_v2";
+    const DEFAULT_CONFIG = {
+      adminPassword: "qadrum2026",
+      freeLimit: 2,
+      price: "5",
+      currency: "AZN",
+      checkoutUrl: "",
+      whatsapp: "",
+      telegram: "",
+      paymentNote: "Ödəniş etdikdən sonra aktivasiya kodunu yuxarıdakı xanaya yazaraq Pro rejimi aça bilərsən.",
+      watermarkText: "Qadrum.ai",
+      defaultSharp: 78,
+      defaultSat: 22,
+      defaultCon: 18,
+      heroBadge: "⚡ Qadrum.ai Studio • Ultra Keyfiyyət + CapCut FX & Speed Ramp",
+      heroTitle: "Video və şəkillərini kristal təmiz keyfiyyətdə paylaş",
+      heroDesc: "Ultra Keyfiyyət filtri, CapCut Beat Shake & Flash effektləri, Speed Ramp, dinamik Reels/TikTok başlıqları, kadr formatları və obyekt silmə hamısı bir yerdə.",
+      uploadTitle: "Video və ya şəkil seç",
+      codes: ["QADRUM2026", "PROVIP"]
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("qadrum_admin_config_v1");
+        if (!raw) return { ...DEFAULT_CONFIG };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_CONFIG, ...parsed, codes: Array.isArray(parsed.codes) && parsed.codes.length ? parsed.codes : [...DEFAULT_CONFIG.codes] };
+      } catch (e) {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    let cfg = loadConfig();
+    let usedCount = parseInt(localStorage.getItem("qadrum_used") || "0", 10);
+    let isPro = localStorage.getItem("qadrum_pro") === "true";
+    let isAdmin = localStorage.getItem("qadrum_admin") === "true";
+
+    let mediaType = "video";
+    let sourceImage = new Image();
+    let imageLoaded = false;
+    let isDemoMode = false;
+    let isPlaying = true;
+    let splitPos = 0.5;
+    let animFrameId = null;
+    let demoTime = 0;
+    let fxClock = 0;
+    let lastTick = performance.now();
+    let isExporting = false;
+    let logoClicks = 0;
+    let logoTimer = null;
+
+    // Editor states
+    let ultraQualityBoost = true;
+    let activeColorEffect = "none";
+    let activeFilter = "ultra_4k";
+    let activeRatio = "9:16";
+    let activeBeatFx = "none";
+    let activeSpeedRamp = "normal";
+    let activeCaptionStyle = "reels_bold";
+    let activeCaptionPos = "bottom";
+    let rotationDeg = 0;
+    let flipHorizontal = false;
+    let eraseBrushActive = false;
+    let isErasingStroke = false;
+    let erasedStrokes = [];
+    let currentStroke = null;
+
+    const RATIO_MAP = {
+      "9:16": { pw: 540, ph: 960, ew: 1080, eh: 1920, cls: "" },
+      "1:1":  { pw: 720, ph: 720, ew: 1080, eh: 1080, cls: "ratio-1-1" },
+      "16:9": { pw: 960, ph: 540, ew: 1920, eh: 1080, cls: "ratio-16-9" }
+    };
+
+    const limitPill = document.getElementById("limitPill");
+    const limitText = document.getElementById("limitText");
+    const proBtn = document.getElementById("proBtn");
+    const adminPanelBtn = document.getElementById("adminPanelBtn");
+    const uploadCard = document.getElementById("uploadCard");
+    const studioSection = document.getElementById("studioSection");
+    const fileInput = document.getElementById("fileInput");
+    const chooseFileBtn = document.getElementById("chooseFileBtn");
+    const demoVideoBtn = document.getElementById("demoVideoBtn");
+    const demoPhotoBtn = document.getElementById("demoPhotoBtn");
+    const changeVideoBtn = document.getElementById("changeVideoBtn");
+    const sourceVideo = document.getElementById("sourceVideo");
+    const canvas = document.getElementById("previewCanvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const previewWrap = document.getElementById("previewWrap");
+    const compareLine = document.getElementById("compareLine");
+    const compareHandle = document.getElementById("compareHandle");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const previewHint = document.getElementById("previewHint");
+    const studioPanelTitle = document.getElementById("studioPanelTitle");
+    const speedSliderGroup = document.getElementById("speedSliderGroup");
+    const speedRampRow = document.getElementById("speedRampRow");
+    const speedRampLabel = document.getElementById("speedRampLabel");
+    const downloadSuccessMsg = document.getElementById("downloadSuccessMsg");
+    const ultraBoostToggleBtn = document.getElementById("ultraBoostToggleBtn");
+    const bitrateToggle = document.getElementById("bitrateToggle");
+
+    const sharpSlider = document.getElementById("sharpSlider");
+    const brightSlider = document.getElementById("brightSlider");
+    const conSlider = document.getElementById("conSlider");
+    const satSlider = document.getElementById("satSlider");
+    const vigSlider = document.getElementById("vigSlider");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const speedSlider = document.getElementById("speedSlider");
+    const brushSizeSlider = document.getElementById("brushSizeSlider");
+    const bpmSlider = document.getElementById("bpmSlider");
+    const fxIntensitySlider = document.getElementById("fxIntensitySlider");
+
+    const sharpVal = document.getElementById("sharpVal");
+    const brightVal = document.getElementById("brightVal");
+    const conVal = document.getElementById("conVal");
+    const satVal = document.getElementById("satVal");
+    const vigVal = document.getElementById("vigVal");
+    const zoomVal = document.getElementById("zoomVal");
+    const speedVal = document.getElementById("speedVal");
+    const brushSizeVal = document.getElementById("brushSizeVal");
+    const bpmVal = document.getElementById("bpmVal");
+    const fxIntensityVal = document.getElementById("fxIntensityVal");
+
+    const aiCaptionToggle = document.getElementById("aiCaptionToggle");
+    const aiCaptionText = document.getElementById("aiCaptionText");
+    const noWatermarkToggle = document.getElementById("noWatermarkToggle");
+    const toggleBrushBtn = document.getElementById("toggleBrushBtn");
+    const clearObjectsBtn = document.getElementById("clearObjectsBtn");
+
+    const exportBtn = document.getElementById("exportBtn");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressStatus = document.getElementById("progressStatus");
+    const progressPct = document.getElementById("progressPct");
+    const progressFill = document.getElementById("progressFill");
+    const downloadBox = document.getElementById("downloadBox");
+    const downloadLink = document.getElementById("downloadLink");
+
+    const proModal = document.getElementById("proModal");
+    const proModalTitle = document.getElementById("proModalTitle");
+    const proModalDesc = document.getElementById("proModalDesc");
+    const proPriceDisplay = document.getElementById("proPriceDisplay");
+    const proPaymentNote = document.getElementById("proPaymentNote");
+    const proCheckoutLinkBtn = document.getElementById("proCheckoutLinkBtn");
+    const proWhatsappBtn = document.getElementById("proWhatsappBtn");
+    const proTelegramBtn = document.getElementById("proTelegramBtn");
+    const proCodeInput = document.getElementById("proCodeInput");
+    const proCodeError = document.getElementById("proCodeError");
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminPanelModal = document.getElementById("adminPanelModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminError = document.getElementById("adminError");
+    const adminUsedStat = document.getElementById("adminUsedStat");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    }
+
+    function buildTelegramUrl(raw) {
+      const cleaned = (raw || "").trim();
+      if (!cleaned) return "";
+      if (/^https?:\/\//i.test(cleaned)) return cleaned;
+      if (/^t\.me\//i.test(cleaned)) return `https://${cleaned}`;
+      return `https://t.me/${cleaned.replace(/^@/, "")}`;
+    }
+
+    function applyConfigToPage() {
+      document.getElementById("uiHeroBadge").textContent = cfg.heroBadge;
+      document.getElementById("uiHeroTitle").innerHTML = cfg.heroTitle.replace(/kristal təmiz/i, '<span class="grad">kristal təmiz</span>');
+      document.getElementById("uiHeroDesc").textContent = cfg.heroDesc;
+      document.getElementById("uiUploadTitle").textContent = cfg.uploadTitle;
+      proPriceDisplay.textContent = `${cfg.price} ${cfg.currency}`.trim();
+      proPaymentNote.textContent = cfg.paymentNote || "Ödəniş detalları Admin panelindən təyin edilə bilər.";
+
+      if (cfg.checkoutUrl && cfg.checkoutUrl.trim()) {
+        proCheckoutLinkBtn.href = cfg.checkoutUrl.trim();
+        proCheckoutLinkBtn.classList.remove("hidden");
+      } else {
+        proCheckoutLinkBtn.classList.add("hidden");
+      }
+
+      const cleanPhone = (cfg.whatsapp || "").replace(/\D/g, "");
+      if (cleanPhone) {
+        const text = encodeURIComponent(`Salam! Qadrum.ai Pro (${cfg.price} ${cfg.currency}) üçün ödəniş etmək istəyirəm.`);
+        proWhatsappBtn.href = `https://wa.me/${cleanPhone}?text=${text}`;
+        proWhatsappBtn.classList.remove("hidden");
+      } else {
+        proWhatsappBtn.classList.add("hidden");
+      }
+
+      const tgUrl = buildTelegramUrl(cfg.telegram);
+      if (tgUrl) {
+        proTelegramBtn.href = tgUrl;
+        proTelegramBtn.classList.remove("hidden");
+      } else {
+        proTelegramBtn.classList.add("hidden");
+      }
+    }
+
+    function updateStatusUI() {
+      const limitNum = Math.max(0, Number(cfg.freeLimit) || 0);
+      const remaining = Math.max(0, limitNum - usedCount);
+      limitPill.classList.remove("empty", "pro", "admin");
+
+      if (isAdmin) {
+        limitPill.classList.add("admin");
+        limitText.textContent = "👑 Admin • Limitsiz";
+        proBtn.classList.add("hidden");
+        adminPanelBtn.classList.remove("hidden");
+        noWatermarkToggle.checked = true;
+      } else if (isPro) {
+        limitPill.classList.add("pro");
+        limitText.textContent = "✨ Pro • Limitsiz";
+        proBtn.classList.add("hidden");
+        adminPanelBtn.classList.add("hidden");
+        noWatermarkToggle.checked = true;
+      } else {
+        limitText.textContent = `Pulsuz limit: ${remaining} / ${limitNum}`;
+        if (remaining === 0) limitPill.classList.add("empty");
+        proBtn.classList.remove("hidden");
+        adminPanelBtn.classList.add("hidden");
+        noWatermarkToggle.checked = false;
+      }
+
+      adminUsedStat.textContent = `${usedCount} / ${limitNum}`;
+      document.getElementById("metaRes").textContent = `${activeRatio} • ${rotationDeg}°`;
+      const rampLabels = { normal: "Sabit", drift: "Drift", flash_cut: "Flash", smooth_slow: "Slow" };
+      document.getElementById("metaSpeedZoom").textContent = `${rampLabels[activeSpeedRamp] || "Sabit"} • ${Number(speedSlider.value).toFixed(1)}x`;
+      const fxLabels = { none: "Təbii", bass_shake: "Shake", white_flash: "Flash", drift_combo: "Drift FX", rgb_glitch: "RGB", zoom_punch: "Zoom" };
+      document.getElementById("metaObjCount").textContent = `${fxLabels[activeBeatFx] || "Təbii"} • ${erasedStrokes.length} zona`;
+    }
+
+    function openModal(el) { el.classList.add("open"); }
+    function closeModal(el) { el.classList.remove("open"); }
+    document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(document.getElementById(btn.dataset.close))));
+
+    document.getElementById("brandLogo").addEventListener("click", () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+      if (logoClicks >= 5) { logoClicks = 0; openAdminEntry(); }
+    });
+
+    document.getElementById("footerAdminBtn").addEventListener("click", openAdminEntry);
+    adminPanelBtn.addEventListener("click", () => { populateAdminForm(); openModal(adminPanelModal); });
+
+    function openAdminEntry() {
+      if (isAdmin) { populateAdminForm(); openModal(adminPanelModal); }
+      else { adminPassInput.value = ""; adminError.style.display = "none"; openModal(adminLoginModal); setTimeout(() => adminPassInput.focus(), 100); }
+    }
+
+    function submitAdminLogin() {
+      if (adminPassInput.value.trim() === cfg.adminPassword) {
+        isAdmin = true;
+        localStorage.setItem("qadrum_admin", "true");
+        closeModal(adminLoginModal);
+        updateStatusUI();
+        populateAdminForm();
+        openModal(adminPanelModal);
+        showToast("👑 Admin paneli açıldı!");
+      } else {
+        adminError.style.display = "block";
+      }
+    }
+
+    document.getElementById("adminLoginSubmit").addEventListener("click", submitAdminLogin);
+    adminPassInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitAdminLogin(); });
+
+    document.querySelectorAll(".tab-btn").forEach((tb) => {
+      tb.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        tb.classList.add("active");
+        document.getElementById(tb.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderCodesList() {
+      const box = document.getElementById("codesListBox");
+      box.innerHTML = "";
+      cfg.codes.forEach((code, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "code-chip";
+        chip.innerHTML = `${code} <button type="button" title="Sil" data-idx="${idx}">×</button>`;
+        chip.querySelector("button").addEventListener("click", () => {
+          if (cfg.codes.length <= 1) { showToast("Ən azı 1 aktiv kod qalmalıdır"); return; }
+          cfg.codes.splice(idx, 1);
+          renderCodesList();
+        });
+        box.appendChild(chip);
+      });
+    }
+
+    function populateAdminForm() {
+      updateStatusUI();
+      document.getElementById("cfgPrice").value = cfg.price;
+      document.getElementById("cfgCurrency").value = cfg.currency;
+      document.getElementById("cfgCheckoutUrl").value = cfg.checkoutUrl;
+      document.getElementById("cfgWhatsapp").value = cfg.whatsapp;
+      document.getElementById("cfgTelegram").value = cfg.telegram;
+      document.getElementById("cfgPayNote").value = cfg.paymentNote;
+      document.getElementById("cfgFreeLimit").value = cfg.freeLimit;
+      document.getElementById("cfgWatermarkText").value = cfg.watermarkText;
+      document.getElementById("cfgSharp").value = cfg.defaultSharp;
+      document.getElementById("cfgSat").value = cfg.defaultSat;
+      document.getElementById("cfgHeroTitle").value = cfg.heroTitle;
+      document.getElementById("cfgHeroDesc").value = cfg.heroDesc;
+      document.getElementById("cfgUploadTitle").value = cfg.uploadTitle;
+      document.getElementById("cfgAdminPass").value = cfg.adminPassword;
+      renderCodesList();
+    }
+
+    document.getElementById("addCodeBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newCodeInput");
+      const val = inp.value.trim().toUpperCase();
+      if (!val) return;
+      if (!cfg.codes.includes(val)) cfg.codes.push(val);
+      inp.value = "";
+      renderCodesList();
+    });
+
+    function saveAllSettings() {
+      cfg.price = document.getElementById("cfgPrice").value.trim() || DEFAULT_CONFIG.price;
+      cfg.currency = document.getElementById("cfgCurrency").value.trim();
+      cfg.checkoutUrl = document.getElementById("cfgCheckoutUrl").value.trim();
+      cfg.whatsapp = document.getElementById("cfgWhatsapp").value.trim();
+      cfg.telegram = document.getElementById("cfgTelegram").value.trim();
+      cfg.paymentNote = document.getElementById("cfgPayNote").value;
+      cfg.freeLimit = Math.max(0, parseInt(document.getElementById("cfgFreeLimit").value, 10) || 0);
+      cfg.watermarkText = document.getElementById("cfgWatermarkText").value.trim() || DEFAULT_CONFIG.watermarkText;
+      cfg.defaultSharp = Math.min(100, Math.max(0, parseInt(document.getElementById("cfgSharp").value, 10) || 0));
+      cfg.defaultSat = Math.min(60, Math.max(-30, parseInt(document.getElementById("cfgSat").value, 10) || 0));
+      cfg.heroTitle = document.getElementById("cfgHeroTitle").value.trim() || DEFAULT_CONFIG.heroTitle;
+      cfg.heroDesc = document.getElementById("cfgHeroDesc").value.trim() || DEFAULT_CONFIG.heroDesc;
+      cfg.uploadTitle = document.getElementById("cfgUploadTitle").value.trim() || DEFAULT_CONFIG.uploadTitle;
+      const newPass = document.getElementById("cfgAdminPass").value.trim();
+      if (newPass) cfg.adminPassword = newPass;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      sharpSlider.value = cfg.defaultSharp;
+      satSlider.value = cfg.defaultSat;
+      updateSliderLabels();
+      applyConfigToPage();
+      updateStatusUI();
+      showToast("✅ Bütün Admin ayarları yadda saxlandı!");
+    }
+
+    ["saveAllSettingsBtn", "saveAllSettingsBtn2", "saveAllSettingsBtn3"].forEach((id) => document.getElementById(id).addEventListener("click", saveAllSettings));
+
+    document.getElementById("adminResetLimitBtn").addEventListener("click", () => {
+      usedCount = 0; localStorage.setItem("qadrum_used", "0"); updateStatusUI(); showToast("İstifadəçi limiti sıfırlandı");
+    });
+
+    document.getElementById("adminToggleProBtn").addEventListener("click", () => {
+      isPro = !isPro; localStorage.setItem("qadrum_pro", String(isPro)); updateStatusUI(); showToast(isPro ? "Demo Pro aktiv edildi" : "Demo Pro deaktiv edildi");
+    });
+
+    document.getElementById("factoryResetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      cfg = { ...DEFAULT_CONFIG };
+      sharpSlider.value = cfg.defaultSharp; satSlider.value = cfg.defaultSat; conSlider.value = cfg.defaultCon;
+      updateSliderLabels(); applyConfigToPage(); populateAdminForm(); showToast("♻️ Varsayılan ayarlara qaytarıldı");
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdmin = false; localStorage.setItem("qadrum_admin", "false"); closeModal(adminPanelModal); updateStatusUI(); showToast("Admin rejimindən çıxıldı");
+    });
+
+    proBtn.addEventListener("click", () => {
+      proModalTitle.textContent = "Qadrum.ai Pro-ya keç";
+      proModalDesc.textContent = "Limitsiz video və şəkil ixracı, CapCut FX, su nişansız yükləmə və bütün AI redaktor alətlərini aç.";
+      proCodeError.style.display = "none"; openModal(proModal);
+    });
+
+    document.getElementById("proCodeApplyBtn").addEventListener("click", () => {
+      const entered = proCodeInput.value.trim().toUpperCase();
+      if (cfg.codes.includes(entered)) {
+        isPro = true; localStorage.setItem("qadrum_pro", "true"); proCodeError.style.display = "none"; closeModal(proModal); updateStatusUI(); showToast("✨ Pro abunəlik aktivləşdirildi!");
+      } else {
+        proCodeError.style.display = "block";
+      }
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      usedCount = 0; isPro = false; localStorage.setItem("qadrum_used", "0"); localStorage.setItem("qadrum_pro", "false"); updateStatusUI(); showToast("Demo limit sıfırlandı");
+    });
+
+    noWatermarkToggle.addEventListener("change", () => {
+      if (noWatermarkToggle.checked && !isPro && !isAdmin) {
+        noWatermarkToggle.checked = false;
+        proModalTitle.textContent = "Su nişanını silmək üçün Pro lazımdır";
+        proModalDesc.textContent = "Pro abunəliklə fayllarını su nişanı olmadan paylaş.";
+        openModal(proModal);
+      }
+    });
+
+    function syncUltraBoostUI() {
+      if (ultraQualityBoost) { ultraBoostToggleBtn.textContent = "✨ Ultra Aktiv"; ultraBoostToggleBtn.classList.add("active"); }
+      else { ultraBoostToggleBtn.textContent = "Ultra Bağlı"; ultraBoostToggleBtn.classList.remove("active"); }
+    }
+
+    ultraBoostToggleBtn.addEventListener("click", () => {
+      ultraQualityBoost = !ultraQualityBoost; syncUltraBoostUI();
+      showToast(ultraQualityBoost ? "💎 Ultra Keyfiyyət filtri aktivləşdirildi!" : "Ultra Keyfiyyət filtri söndürüldü");
+    });
+
+    // Editor Tabs
+    document.querySelectorAll(".ed-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".ed-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".ed-pane").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active"); document.getElementById(tab.dataset.edtab).classList.add("active");
+        if (tab.dataset.edtab !== "edErase" && eraseBrushActive) setEraseBrush(false);
+      });
+    });
+
+    // CapCut: Aspect Ratio
+    function applyAspectRatio(ratio) {
+      activeRatio = ratio;
+      const spec = RATIO_MAP[ratio] || RATIO_MAP["9:16"];
+      canvas.width = spec.pw;
+      canvas.height = spec.ph;
+      previewWrap.classList.remove("ratio-1-1", "ratio-16-9");
+      if (spec.cls) previewWrap.classList.add(spec.cls);
+      updateStatusUI();
+    }
+
+    document.querySelectorAll("#ratioRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ratioRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyAspectRatio(btn.dataset.ratio);
+        showToast(`📐 Kadr formatı: ${btn.dataset.ratio}`);
+      });
+    });
+
+    // CapCut: Beat FX
+    document.querySelectorAll("#beatFxRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#beatFxRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBeatFx = btn.dataset.beatfx;
+        updateStatusUI();
+        showToast(`⚡ CapCut FX: ${btn.querySelector("strong").textContent}`);
+      });
+    });
+
+    // CapCut: Speed Ramp
+    document.querySelectorAll("#speedRampRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#speedRampRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSpeedRamp = btn.dataset.ramp;
+        updateStatusUI();
+        showToast(`🏎️ Speed Ramp: ${btn.querySelector("strong").textContent}`);
+      });
+    });
+
+    // CapCut: Caption Style & Position
+    document.querySelectorAll("#captionStyleRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#captionStyleRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCaptionStyle = btn.dataset.capstyle;
+        aiCaptionToggle.checked = true;
+        showToast(`✍️ Başlıq stili: ${btn.querySelector("strong").textContent}`);
+      });
+    });
+
+    document.querySelectorAll("#captionPosRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#captionPosRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCaptionPos = btn.dataset.cappos;
+      });
+    });
+
+    // Color effects
+    document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active"); activeColorEffect = btn.dataset.ceffect;
+        showToast(`Rəng effekti: ${btn.textContent.trim()}`);
+      });
+    });
+
+    const filterPresets = {
+      ultra_4k: { sharp: 86, sat: 24, con: 20, bright: 104 },
+      studio_pro: { sharp: 76, sat: 20, con: 16, bright: 102 },
+      vivid: { sharp: 74, sat: 38, con: 20, bright: 104 },
+      noir: { sharp: 80, sat: -30, con: 32, bright: 102 },
+      vintage: { sharp: 55, sat: 12, con: 14, bright: 105 },
+      matte: { sharp: 60, sat: 6, con: -8, bright: 107 }
+    };
+
+    document.querySelectorAll("#filterRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active"); activeFilter = btn.dataset.filter;
+        const fp = filterPresets[activeFilter];
+        if (fp) { sharpSlider.value = fp.sharp; satSlider.value = fp.sat; conSlider.value = fp.con; brightSlider.value = fp.bright; updateSliderLabels(); }
+        showToast(`Filtr tətbiq olundu: ${btn.querySelector("strong").textContent}`);
+      });
+    });
+
+    document.getElementById("rotate90Btn").addEventListener("click", () => { rotationDeg = (rotationDeg + 90) % 360; updateStatusUI(); showToast(`Fırlatma: ${rotationDeg}°`); });
+    document.getElementById("flipHBtn").addEventListener("click", () => { flipHorizontal = !flipHorizontal; showToast(flipHorizontal ? "Üfüqi çevrildi" : "Normal istiqamət"); });
+
+    function formatSigned(v) { const n = Number(v); return `${n >= 0 ? "+" : ""}${n}%`; }
+
+    function updateSliderLabels() {
+      sharpVal.textContent = `${sharpSlider.value}%`;
+      brightVal.textContent = `${brightSlider.value}%`;
+      conVal.textContent = formatSigned(conSlider.value);
+      satVal.textContent = formatSigned(satSlider.value);
+      vigVal.textContent = `${vigSlider.value}%`;
+      zoomVal.textContent = `${zoomSlider.value}%`;
+      speedVal.textContent = `${Number(speedSlider.value).toFixed(1)}x`;
+      brushSizeVal.textContent = `${brushSizeSlider.value}px`;
+      bpmVal.textContent = `${bpmSlider.value} BPM`;
+      fxIntensityVal.textContent = `${fxIntensitySlider.value}%`;
+      updateStatusUI();
+    }
+
+    [sharpSlider, brightSlider, conSlider, satSlider, vigSlider, zoomSlider, speedSlider, brushSizeSlider, bpmSlider, fxIntensitySlider].forEach((s) => s.addEventListener("input", updateSliderLabels));
+
+    document.getElementById("resetAdjustBtn").addEventListener("click", () => {
+      sharpSlider.value = cfg.defaultSharp; brightSlider.value = 103; conSlider.value = cfg.defaultCon; satSlider.value = cfg.defaultSat;
+      vigSlider.value = 15; zoomSlider.value = 100; speedSlider.value = 1.0; rotationDeg = 0; flipHorizontal = false;
+      activeColorEffect = "none"; activeBeatFx = "none"; activeSpeedRamp = "normal";
+      document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#beatFxRow .chip-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#speedRampRow .chip-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      updateSliderLabels(); showToast("Ayarlar sıfırlandı");
+    });
+
+    document.getElementById("aiAutoEnhanceBtn").addEventListener("click", () => {
+      ultraQualityBoost = true; syncUltraBoostUI(); sharpSlider.value = 88; brightSlider.value = 105; conSlider.value = 22; satSlider.value = 26; vigSlider.value = 14;
+      activeColorEffect = "teal_orange";
+      document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.ceffect === "teal_orange"));
+      updateSliderLabels(); showToast("💎 Ultra Keyfiyyət rejimi aktivləşdirildi!");
+    });
+
+    document.getElementById("aiDriftPresetBtn").addEventListener("click", () => {
+      ultraQualityBoost = true; syncUltraBoostUI();
+      activeBeatFx = "drift_combo";
+      activeSpeedRamp = "drift";
+      activeCaptionStyle = "drift_badge";
+      aiCaptionToggle.checked = true;
+      if (!aiCaptionText.value.trim()) aiCaptionText.value = "QADRUM DRIFT • ULTRA HD";
+      bpmSlider.value = 132;
+      fxIntensitySlider.value = 82;
+      zoomSlider.value = 112;
+      document.querySelectorAll("#beatFxRow .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.beatfx === "drift_combo"));
+      document.querySelectorAll("#speedRampRow .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.ramp === "drift"));
+      document.querySelectorAll("#captionStyleRow .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.capstyle === "drift_badge"));
+      updateSliderLabels();
+      showToast("🏎️ CapCut Drift Edit Paketi tətbiq olundu!");
+    });
+
+    function setEraseBrush(state) {
+      eraseBrushActive = state;
+      if (eraseBrushActive) {
+        toggleBrushBtn.textContent = "✅ Fırça Aktivdir (Silmək üçün sürüşdür)"; toggleBrushBtn.style.borderColor = "var(--cyan)"; toggleBrushBtn.style.color = "var(--cyan)";
+        compareLine.classList.add("hidden"); compareHandle.classList.add("hidden"); previewHint.textContent = "Silmək istədiyin obyektin üzərini sürüşdür";
+      } else {
+        toggleBrushBtn.textContent = "🖌️ Silmə Fırçasını Aç"; toggleBrushBtn.style.borderColor = ""; toggleBrushBtn.style.color = "";
+        compareLine.classList.remove("hidden"); compareHandle.classList.remove("hidden"); previewHint.textContent = "Sürüşdürərək fərqi yoxla";
+      }
+    }
+
+    toggleBrushBtn.addEventListener("click", () => setEraseBrush(!eraseBrushActive));
+    clearObjectsBtn.addEventListener("click", () => { erasedStrokes = []; updateStatusUI(); showToast("Silinən zonalar təmizləndi"); });
+
+    chooseFileBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => { const f = e.target.files[0]; if (f) f.type.startsWith("image/") ? loadUserImage(f) : loadUserVideo(f); });
+    uploadCard.addEventListener("dragover", (e) => { e.preventDefault(); uploadCard.classList.add("dragover"); });
+    uploadCard.addEventListener("dragleave", () => uploadCard.classList.remove("dragover"));
+    uploadCard.addEventListener("drop", (e) => { e.preventDefault(); uploadCard.classList.remove("dragover"); const f = e.dataTransfer.files[0]; if (f) f.type.startsWith("image/") ? loadUserImage(f) : f.type.startsWith("video/") && loadUserVideo(f); });
+
+    function loadUserVideo(file) { mediaType = "video"; isDemoMode = false; imageLoaded = false; sourceVideo.src = URL.createObjectURL(file); sourceVideo.playbackRate = Number(speedSlider.value); sourceVideo.play().catch(() => {}); openStudio(); }
+    function loadUserImage(file) { mediaType = "image"; isDemoMode = false; sourceVideo.pause(); sourceVideo.removeAttribute("src"); const img = new Image(); img.onload = () => { sourceImage = img; imageLoaded = true; openStudio(); }; img.src = URL.createObjectURL(file); }
+
+    demoVideoBtn.addEventListener("click", () => { mediaType = "video"; isDemoMode = true; imageLoaded = false; sourceVideo.pause(); sourceVideo.removeAttribute("src"); openStudio(); });
+    demoPhotoBtn.addEventListener("click", () => {
+      const off = document.createElement("canvas"); off.width = 720; off.height = 1280; drawDemoScene(off.getContext("2d"), off.width, off.height, 1.4);
+      const img = new Image(); img.onload = () => { mediaType = "image"; isDemoMode = false; sourceImage = img; imageLoaded = true; openStudio(); }; img.src = off.toDataURL("image/png");
+    });
+
+    changeVideoBtn.addEventListener("click", () => { studioSection.classList.remove("active"); uploadCard.classList.remove("hidden"); downloadBox.classList.remove("active"); progressWrap.classList.remove("active"); sourceVideo.pause(); cancelAnimationFrame(animFrameId); });
+
+    function openStudio() {
+      uploadCard.classList.add("hidden"); studioSection.classList.add("active"); downloadBox.classList.remove("active"); progressWrap.classList.remove("active");
+      erasedStrokes = []; rotationDeg = 0; flipHorizontal = false; setEraseBrush(false);
+      if (mediaType === "image") {
+        studioPanelTitle.textContent = "🖼️ Canlı Şəkil Müqayisəsi & Redaktor";
+        playPauseBtn.classList.add("hidden"); speedSliderGroup.classList.add("hidden");
+        speedRampRow.classList.add("hidden"); speedRampLabel.classList.add("hidden");
+      } else {
+        studioPanelTitle.textContent = "🎬 Canlı Video Müqayisəsi & CapCut FX";
+        playPauseBtn.classList.remove("hidden"); speedSliderGroup.classList.remove("hidden");
+        speedRampRow.classList.remove("hidden"); speedRampLabel.classList.remove("hidden");
+        isPlaying = true; playPauseBtn.textContent = "⏸ Dayandır";
+      }
+      applyAspectRatio(activeRatio);
+      updateStatusUI();
+      cancelAnimationFrame(animFrameId);
+      lastTick = performance.now();
+      renderLoop();
+    }
+
+    playPauseBtn.addEventListener("click", () => { isPlaying = !isPlaying; if (mediaType === "video" && !isDemoMode) isPlaying ? sourceVideo.play() : sourceVideo.pause(); playPauseBtn.textContent = isPlaying ? "⏸ Dayandır" : "▶ Davam et"; });
+
+    function getNormalizedPos(clientX, clientY) { const r = previewWrap.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (clientY - r.top) / r.height)) }; }
+    function setSplitFromClientX(clientX) { const r = previewWrap.getBoundingClientRect(); splitPos = Math.min(0.95, Math.max(0.05, (clientX - r.left) / r.width)); compareLine.style.left = `${splitPos * 100}%`; compareHandle.style.left = `${splitPos * 100}%`; }
+
+    let draggingCompare = false;
+    previewWrap.addEventListener("pointerdown", (e) => {
+      if (eraseBrushActive) { isErasingStroke = true; const pt = getNormalizedPos(e.clientX, e.clientY); currentStroke = { points: [pt], radius: Number(brushSizeSlider.value) / previewWrap.getBoundingClientRect().width }; erasedStrokes.push(currentStroke); updateStatusUI(); }
+      else { draggingCompare = true; setSplitFromClientX(e.clientX); }
+    });
+    window.addEventListener("pointermove", (e) => { if (isErasingStroke && currentStroke) currentStroke.points.push(getNormalizedPos(e.clientX, e.clientY)); else if (draggingCompare) setSplitFromClientX(e.clientX); });
+    window.addEventListener("pointerup", () => { isErasingStroke = false; currentStroke = null; draggingCompare = false; });
+
+    function getEffectiveSpeedMultiplier(clockSec) {
+      const base = Number(speedSlider.value) || 1.0;
+      if (activeSpeedRamp === "normal") return base;
+      const cycle = (clockSec % 3.2) / 3.2; // 3.2s ramp cycle
+      if (activeSpeedRamp === "drift") {
+        // Fast entry -> dramatic slow-mo apex -> fast exit
+        if (cycle < 0.3) return Math.min(2.5, base * 1.65);
+        if (cycle < 0.72) return Math.max(0.45, base * 0.52);
+        return Math.min(2.5, base * 1.55);
+      }
+      if (activeSpeedRamp === "flash_cut") {
+        // Slow build -> sudden burst
+        return cycle < 0.65 ? Math.max(0.45, base * 0.6) : Math.min(2.6, base * 1.9);
+      }
+      if (activeSpeedRamp === "smooth_slow") {
+        return Math.max(0.4, base * 0.6);
+      }
+      return base;
+    }
+
+    function computeBeatState(clockSec) {
+      if (activeBeatFx === "none") return { pulse: 0, dx: 0, dy: 0, rot: 0, zoomAdd: 0, flashAlpha: 0, rgbOffset: 0 };
+      const bpm = Number(bpmSlider.value) || 128;
+      const intensity = (Number(fxIntensitySlider.value) || 75) / 100;
+      const beatPeriod = 60 / bpm;
+      const phase = (clockSec % beatPeriod) / beatPeriod; // 0..1
+      // Sharp exponential decay on beat hit
+      const pulse = Math.pow(1 - phase, 4.2) * intensity;
+
+      let dx = 0, dy = 0, rot = 0, zoomAdd = 0, flashAlpha = 0, rgbOffset = 0;
+      if (activeBeatFx === "bass_shake" || activeBeatFx === "drift_combo") {
+        dx = Math.sin(clockSec * 52) * 16 * pulse;
+        dy = Math.cos(clockSec * 47) * 12 * pulse;
+        rot = Math.sin(clockSec * 38) * 0.025 * pulse;
+        zoomAdd = 0.06 * pulse;
+      }
+      if (activeBeatFx === "white_flash" || activeBeatFx === "drift_combo") {
+        flashAlpha = Math.min(0.65, pulse * (activeBeatFx === "white_flash" ? 0.65 : 0.42));
+      }
+      if (activeBeatFx === "rgb_glitch" || activeBeatFx === "drift_combo") {
+        rgbOffset = 10 * pulse;
+      }
+      if (activeBeatFx === "zoom_punch") {
+        zoomAdd = 0.14 * pulse;
+      }
+      return { pulse, dx, dy, rot, zoomAdd, flashAlpha, rgbOffset };
+    }
+
+    function drawDemoScene(targetCtx, w, h, t) {
+      const grad = targetCtx.createLinearGradient(0, 0, w, h); grad.addColorStop(0, "#0b1120"); grad.addColorStop(0.5, "#172554"); grad.addColorStop(1, "#090d16"); targetCtx.fillStyle = grad; targetCtx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4; i++) {
+        const cx = w * (0.25 + 0.5 * Math.sin(t * 0.7 + i * 1.4)); const cy = h * (0.25 + 0.5 * Math.cos(t * 0.55 + i * 1.1)); const r = Math.min(w, h) * (0.18 + i * 0.05);
+        const rg = targetCtx.createRadialGradient(cx, cy, 10, cx, cy, r); rg.addColorStop(0, i % 2 === 0 ? "rgba(34,211,238,0.55)" : "rgba(139,92,246,0.5)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+        targetCtx.fillStyle = rg; targetCtx.beginPath(); targetCtx.arc(cx, cy, r, 0, Math.PI * 2); targetCtx.fill();
+      }
+      const titleSize = Math.round(Math.min(w, h) * 0.064);
+      targetCtx.fillStyle = "rgba(255,255,255,0.92)"; targetCtx.font = `800 ${titleSize}px -apple-system, sans-serif`; targetCtx.textAlign = "center"; targetCtx.fillText("QADRUM AI STUDIO", w / 2, h * 0.44);
+      targetCtx.fillStyle = "#22d3ee"; targetCtx.font = `600 ${Math.round(titleSize * 0.5)}px -apple-system, sans-serif`; targetCtx.fillText("CAPCUT FX • ULTRA HD • SPEED RAMP", w / 2, h * 0.50);
+    }
+
+    function getEnhancedFilterString() {
+      const sat = Math.max(0, 100 + Number(satSlider.value) + (activeFilter === "vivid" ? 12 : 0) + (ultraQualityBoost ? 8 : 0));
+      const con = Math.max(40, 100 + Number(conSlider.value) + Math.round(Number(sharpSlider.value) * 0.16) + (ultraQualityBoost ? 8 : 0));
+      const bright = Math.max(50, Number(brightSlider.value) + Math.round(Number(sharpSlider.value) * 0.03) + (ultraQualityBoost ? 2 : 0));
+      let hue = 0;
+      if (activeColorEffect === "teal_orange") hue = -14;
+      if (activeColorEffect === "cyber_neon") hue = 32;
+      if (activeColorEffect === "warm_gold") hue = -18;
+      if (activeColorEffect === "cool_cinema") hue = 18;
+      if (activeFilter === "vintage") hue -= 10;
+      return `brightness(${bright}%) contrast(${con}%) saturate(${sat}%) hue-rotate(${hue}deg)`;
+    }
+
+    function applyUltraMicroContrastPass(targetCtx, w, h, drawSourceFn) {
+      if (!ultraQualityBoost) return;
+      const sharpAmt = Math.min(1, Number(sharpSlider.value) / 100);
+      if (sharpAmt <= 0.05) return;
+      targetCtx.save(); targetCtx.globalCompositeOperation = "overlay"; targetCtx.globalAlpha = (0.12 + sharpAmt * 0.16).toFixed(2); targetCtx.filter = "contrast(138%) brightness(102%)"; drawSourceFn(targetCtx); targetCtx.restore();
+    }
+
+    function applyColorGradeOverlay(targetCtx, w, h) {
+      if (activeColorEffect === "teal_orange") { const g = targetCtx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "rgba(6, 182, 212, 0.14)"); g.addColorStop(1, "rgba(249, 115, 22, 0.16)"); targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, w, h); }
+      else if (activeColorEffect === "cyber_neon") { const g = targetCtx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(139, 92, 246, 0.18)"); g.addColorStop(1, "rgba(34, 211, 238, 0.16)"); targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, w, h); }
+      else if (activeColorEffect === "warm_gold") { targetCtx.fillStyle = "rgba(245, 158, 11, 0.12)"; targetCtx.fillRect(0, 0, w, h); }
+      else if (activeColorEffect === "cool_cinema") { targetCtx.fillStyle = "rgba(29, 78, 216, 0.14)"; targetCtx.fillRect(0, 0, w, h); }
+      const vig = Number(vigSlider.value) / 100;
+      if (vig > 0) { const rg = targetCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72); rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(1, `rgba(0,0,0,${(vig * 0.75).toFixed(2)})`); targetCtx.fillStyle = rg; targetCtx.fillRect(0, 0, w, h); }
+    }
+
+    function applyObjectRemoval(targetCtx, w, h, drawSourceFn) {
+      if (!erasedStrokes.length) return;
+      targetCtx.save(); targetCtx.beginPath();
+      erasedStrokes.forEach((st) => { if (!st.points.length) return; const r = Math.max(8, st.radius * w); st.points.forEach((pt, idx) => { const px = pt.x * w; const py = pt.y * h; if (idx === 0) targetCtx.moveTo(px + r, py); targetCtx.arc(px, py, r, 0, Math.PI * 2); }); });
+      targetCtx.clip(); targetCtx.filter = "blur(14px) brightness(1.03)"; drawSourceFn(targetCtx); targetCtx.restore();
+      if (eraseBrushActive) {
+        targetCtx.save(); targetCtx.strokeStyle = "rgba(34, 211, 238, 0.65)"; targetCtx.lineWidth = 2; targetCtx.setLineDash([5, 4]);
+        erasedStrokes.forEach((st) => { if (st.points.length < 2) return; targetCtx.beginPath(); st.points.forEach((pt, i) => { const px = pt.x * w; const py = pt.y * h; if (i === 0) targetCtx.moveTo(px, py); else targetCtx.lineTo(px, py); }); targetCtx.stroke(); });
+        targetCtx.restore();
+      }
+    }
+
+    function drawCapCutCaption(targetCtx, w, h, beatPulse) {
+      if (!aiCaptionToggle.checked || !aiCaptionText.value.trim()) return;
+      const cap = aiCaptionText.value.trim();
+      const baseSize = Math.max(18, Math.round(Math.min(w, h) * 0.055));
+      const yPos = activeCaptionPos === "top" ? h * 0.16 : activeCaptionPos === "center" ? h * 0.5 : h * 0.82;
+      const popScale = 1 + beatPulse * 0.12;
+
+      targetCtx.save();
+      targetCtx.translate(w / 2, yPos);
+      targetCtx.scale(popScale, popScale);
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "middle";
+
+      if (activeCaptionStyle === "reels_bold") {
+        targetCtx.font = `900 ${Math.round(baseSize * 1.15)}px -apple-system, Impact, sans-serif`;
+        targetCtx.lineWidth = Math.max(4, Math.round(baseSize * 0.18));
+        targetCtx.strokeStyle = "#000000";
+        targetCtx.lineJoin = "round";
+        targetCtx.strokeText(cap.toUpperCase(), 0, 0);
+        targetCtx.fillStyle = "#facc15";
+        targetCtx.fillText(cap.toUpperCase(), 0, 0);
+      } else if (activeCaptionStyle === "neon_glow") {
+        targetCtx.font = `800 ${baseSize}px -apple-system, sans-serif`;
+        targetCtx.shadowColor = "#22d3ee";
+        targetCtx.shadowBlur = 18;
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.fillText(cap, 0, 0);
+        targetCtx.shadowBlur = 0;
+        targetCtx.strokeStyle = "rgba(34,211,238,0.85)";
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeText(cap, 0, 0);
+      } else if (activeCaptionStyle === "cinema_sub") {
+        targetCtx.font = `600 ${Math.round(baseSize * 0.78)}px -apple-system, sans-serif`;
+        const tw = targetCtx.measureText(cap).width;
+        const padX = 24, boxH = baseSize * 1.2;
+        targetCtx.fillStyle = "rgba(0, 0, 0, 0.72)";
+        targetCtx.beginPath();
+        targetCtx.roundRect(-(tw + padX * 2) / 2, -boxH / 2, tw + padX * 2, boxH, 8);
+        targetCtx.fill();
+        targetCtx.fillStyle = "#f8fafc";
+        targetCtx.fillText(cap, 0, 1);
+      } else if (activeCaptionStyle === "drift_badge") {
+        targetCtx.transform(1, 0, -0.14, 1, 0, 0);
+        targetCtx.font = `900 ${Math.round(baseSize * 0.92)}px -apple-system, sans-serif`;
+        const tw = targetCtx.measureText(cap.toUpperCase()).width;
+        const boxW = tw + 34, boxH = baseSize * 1.35;
+        targetCtx.fillStyle = "#ef4444";
+        targetCtx.fillRect(-boxW / 2, -boxH / 2, boxW, boxH);
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.fillText(cap.toUpperCase(), 0, 2);
+      }
+      targetCtx.restore();
+    }
+
+    function drawFrame(targetCtx, w, h, fullEnhanced = false, clockSec = fxClock) {
+      targetCtx.clearRect(0, 0, w, h); targetCtx.imageSmoothingEnabled = true; targetCtx.imageSmoothingQuality = "high";
+      const zoomFactor = Number(zoomSlider.value) / 100;
+      const beat = computeBeatState(clockSec);
+
+      const drawSource = (c, applyBeatTransform = false, offsetX = 0) => {
+        c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+        c.translate(w / 2 + offsetX + (applyBeatTransform ? beat.dx : 0), h / 2 + (applyBeatTransform ? beat.dy : 0));
+        if (rotationDeg !== 0) c.rotate((rotationDeg * Math.PI) / 180);
+        if (applyBeatTransform && beat.rot !== 0) c.rotate(beat.rot);
+        if (flipHorizontal) c.scale(-1, 1);
+        const totalZoom = zoomFactor + (applyBeatTransform ? beat.zoomAdd : 0);
+        if (totalZoom !== 1) c.scale(totalZoom, totalZoom);
+        c.translate(-w / 2, -h / 2);
+
+        if (mediaType === "image" && imageLoaded) {
+          const iw = sourceImage.naturalWidth || w; const ih = sourceImage.naturalHeight || h; const s = Math.max(w / iw, h / ih);
+          c.drawImage(sourceImage, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+        } else if (isDemoMode || sourceVideo.readyState < 2) {
+          drawDemoScene(c, w, h, demoTime);
+        } else {
+          const vw = sourceVideo.videoWidth || w; const vh = sourceVideo.videoHeight || h; const s = Math.max(w / vw, h / vh);
+          c.drawImage(sourceVideo, (w - vw * s) / 2, (h - vh * s) / 2, vw * s, vh * s);
+        }
+        c.restore();
+      };
+
+      const renderEnhancedLayer = () => {
+        targetCtx.save(); targetCtx.filter = getEnhancedFilterString(); drawSource(targetCtx, true, 0); targetCtx.restore();
+
+        // CapCut RGB Split / Glitch overlay on beat
+        if (beat.rgbOffset > 0.5) {
+          targetCtx.save();
+          targetCtx.globalCompositeOperation = "screen";
+          targetCtx.globalAlpha = 0.28;
+          targetCtx.filter = "hue-rotate(150deg) saturate(220%)";
+          drawSource(targetCtx, true, beat.rgbOffset);
+          targetCtx.filter = "hue-rotate(-140deg) saturate(220%)";
+          drawSource(targetCtx, true, -beat.rgbOffset);
+          targetCtx.restore();
+        }
+
+        applyUltraMicroContrastPass(targetCtx, w, h, (c) => drawSource(c, true, 0));
+        applyObjectRemoval(targetCtx, w, h, (c) => drawSource(c, true, 0));
+        applyColorGradeOverlay(targetCtx, w, h);
+
+        // CapCut White Flash overlay
+        if (beat.flashAlpha > 0.02) {
+          targetCtx.save();
+          targetCtx.fillStyle = `rgba(255, 255, 255, ${beat.flashAlpha.toFixed(2)})`;
+          targetCtx.fillRect(0, 0, w, h);
+          targetCtx.restore();
+        }
+
+        drawCapCutCaption(targetCtx, w, h, beat.pulse);
+      };
+
+      if (fullEnhanced) {
+        renderEnhancedLayer();
+        if (!isAdmin && !isPro && !noWatermarkToggle.checked) {
+          targetCtx.save(); targetCtx.fillStyle = "rgba(7, 9, 15, 0.58)"; targetCtx.fillRect(w - 166, h - 46, 150, 30); targetCtx.fillStyle = "rgba(255,255,255,0.9)"; targetCtx.font = "700 14px -apple-system, sans-serif"; targetCtx.textAlign = "right"; targetCtx.fillText(cfg.watermarkText || "Qadrum.ai", w - 24, h - 26); targetCtx.restore();
+        }
+        return;
+      }
+
+      if (eraseBrushActive) { renderEnhancedLayer(); return; }
+      const splitX = Math.round(w * splitPos);
+      targetCtx.save(); targetCtx.beginPath(); targetCtx.rect(0, 0, splitX, h); targetCtx.clip(); targetCtx.filter = "blur(0.6px) saturate(92%)"; drawSource(targetCtx, false, 0); targetCtx.restore();
+      targetCtx.save(); targetCtx.beginPath(); targetCtx.rect(splitX, 0, w - splitX, h); targetCtx.clip(); renderEnhancedLayer(); targetCtx.restore();
+    }
+
+    function renderLoop() {
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - lastTick) / 1000);
+      lastTick = now;
+
+      if (isPlaying || mediaType === "image") {
+        fxClock += dt;
+      }
+
+      if (mediaType === "video" && isPlaying) {
+        const effSpeed = getEffectiveSpeedMultiplier(fxClock);
+        demoTime += dt * 1.5 * effSpeed;
+        if (!isDemoMode && sourceVideo.src && !sourceVideo.paused) {
+          if (Math.abs(sourceVideo.playbackRate - effSpeed) > 0.05) {
+            try { sourceVideo.playbackRate = effSpeed; } catch (e) {}
+          }
+        }
+      }
+
+      drawFrame(ctx, canvas.width, canvas.height, false, fxClock);
+      animFrameId = requestAnimationFrame(renderLoop);
+    }
+
+    exportBtn.addEventListener("click", async () => {
+      if (isExporting) return;
+      const limitNum = Math.max(0, Number(cfg.freeLimit) || 0);
+      if (!isAdmin && !isPro && usedCount >= limitNum) {
+        proModalTitle.textContent = `Pulsuz limitiniz bitdi (${limitNum}/${limitNum})`;
+        proModalDesc.textContent = "Daha çox ixrac etmək üçün Pro-ya keçin və ya aktivasiya kodu daxil edin.";
+        openModal(proModal); return;
+      }
+
+      const spec = RATIO_MAP[activeRatio] || RATIO_MAP["9:16"];
+      isExporting = true; exportBtn.disabled = true; downloadBox.classList.remove("active"); progressWrap.classList.add("active");
+      progressStatus.textContent = mediaType === "image" ? "Ultra keyfiyyətdə şəkil emal olunur..." : "CapCut FX & Ultra keyfiyyət emal olunur...";
+      progressFill.style.width = "15%"; progressPct.textContent = "15%";
+
+      if (mediaType === "image") {
+        const imgCanvas = document.createElement("canvas"); imgCanvas.width = spec.ew; imgCanvas.height = spec.eh;
+        drawFrame(imgCanvas.getContext("2d"), imgCanvas.width, imgCanvas.height, true, fxClock);
+        progressFill.style.width = "85%"; progressPct.textContent = "85%";
+        downloadLink.href = imgCanvas.toDataURL("image/png");
+        downloadLink.download = `qadrum_${activeRatio.replace(":", "x")}_ultra.png`;
+        downloadSuccessMsg.textContent = "✅ Ultra keyfiyyətli şəkil hazırdır!";
+        finishExport(); return;
+      }
+
+      const expCanvas = document.createElement("canvas"); expCanvas.width = spec.ew; expCanvas.height = spec.eh; const expCtx = expCanvas.getContext("2d");
+      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+      const chunks = []; let recorder;
+      try { recorder = new MediaRecorder(expCanvas.captureStream(30), { mimeType, videoBitsPerSecond: bitrateToggle.checked ? 10_000_000 : 5_000_000 }); } catch (err) { simulateExportFallback(); return; }
+
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mimeType });
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = mimeType.includes("mp4") ? `qadrum_capcut_${activeRatio.replace(":", "x")}.mp4` : `qadrum_capcut_${activeRatio.replace(":", "x")}.webm`;
+        downloadSuccessMsg.textContent = "✅ CapCut FX + Ultra keyfiyyətli video hazırdır!";
+        finishExport();
+      };
+      recorder.start();
+
+      const durationMs = (!isDemoMode && sourceVideo.duration && isFinite(sourceVideo.duration)) ? Math.min(sourceVideo.duration * 1000, 8000) : 3800;
+      if (!isDemoMode) { sourceVideo.currentTime = 0; await sourceVideo.play().catch(() => {}); }
+      const startTime = performance.now();
+
+      function stepExport(now) {
+        const elapsed = now - startTime;
+        const expSec = elapsed / 1000;
+        const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+        progressFill.style.width = `${pct}%`; progressPct.textContent = `${pct}%`;
+        const effSpeed = getEffectiveSpeedMultiplier(expSec);
+        if (isDemoMode) demoTime += 0.04 * effSpeed;
+        else if (!sourceVideo.paused) { try { sourceVideo.playbackRate = effSpeed; } catch (e) {} }
+        drawFrame(expCtx, expCanvas.width, expCanvas.height, true, expSec);
+        if (elapsed < durationMs) requestAnimationFrame(stepExport); else recorder.stop();
+      }
+      requestAnimationFrame(stepExport);
+    });
+
+    function simulateExportFallback() {
+      let pct = 10;
+      const interval = setInterval(() => { pct += 15; progressFill.style.width = `${Math.min(100, pct)}%`; progressPct.textContent = `${Math.min(100, pct)}%`; if (pct >= 100) { clearInterval(interval); downloadLink.href = canvas.toDataURL("image/png"); downloadLink.download = "qadrum_preview.png"; finishExport(); } }, 220);
+    }
+
+    function finishExport() {
+      if (!isAdmin && !isPro) { usedCount += 1; localStorage.setItem("qadrum_used", String(usedCount)); }
+      updateStatusUI(); progressStatus.textContent = "Tamamlandı!"; progressFill.style.width = "100%"; progressPct.textContent = "100%"; downloadBox.classList.add("active"); isExporting = false; exportBtn.disabled = false; showToast("✅ Hazırlandı!");
+    }
+
+    sharpSlider.value = cfg.defaultSharp; satSlider.value = cfg.defaultSat; conSlider.value = cfg.defaultCon;
+    syncUltraBoostUI(); applyConfigToPage(); updateStatusUI(); updateSliderLabels();
+  </script>
+</body>
+</html>
