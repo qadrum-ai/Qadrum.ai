@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Qadrum.ai — AI Video & Şəkil Redaktor (CapCut FX)</title>
+  <title>Qadrum.ai — TikTok Anti-Compression & CapCut AI Redaktor</title>
   <style>
     :root {
       --bg: #07090f;
@@ -166,7 +166,7 @@
 
     .hero h1 { font-size: clamp(26px, 5.5vw, 44px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
     .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--muted); font-size: 14.5px; max-width: 600px; margin: 0 auto; }
+    .hero p { color: var(--muted); font-size: 14.5px; max-width: 620px; margin: 0 auto; }
 
     .upload-card {
       max-width: 680px;
@@ -411,9 +411,38 @@
       border: 1px solid var(--border);
       margin-bottom: 8px;
       font-size: 12.5px;
+      gap: 10px;
     }
 
-    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cyan); }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cyan); flex-shrink: 0; }
+
+    .tiktok-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tiktok-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .tiktok-box-head strong { font-size: 12.5px; color: #a7f3d0; }
+    .tiktok-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
 
     .obj-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .obj-info { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
@@ -434,7 +463,8 @@
       text-align: center;
     }
     .download-box.active { display: block; }
-    .download-box p { font-size: 13px; color: #a7f3d0; margin-bottom: 10px; }
+    .download-box p { font-size: 13px; color: #a7f3d0; margin-bottom: 6px; }
+    .download-tip { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
 
     footer {
       max-width: 1180px;
@@ -623,17 +653,17 @@
 
   <main>
     <section class="hero" id="heroSection">
-      <div class="hero-badge" id="uiHeroBadge">⚡ Qadrum.ai Studio • Ultra Keyfiyyət + CapCut FX & Speed Ramp</div>
+      <div class="hero-badge" id="uiHeroBadge">⚡ Qadrum.ai Studio • TikTok Anti-Compression 1080p 60FPS + CapCut FX</div>
       <h1 id="uiHeroTitle">Video və şəkillərini <span class="grad">kristal təmiz</span> keyfiyyətdə paylaş</h1>
       <p id="uiHeroDesc">
-        Ultra Keyfiyyət filtri, CapCut Beat Shake & Flash effektləri, Speed Ramp, dinamik Reels/TikTok başlıqları, kadr formatları və obyekt silmə hamısı bir yerdə.
+        TikTok sıxışdırmasına qarşı Anti-Compression Pre-Sharpen, 1080p 30/60 FPS MP4 (H.264) ixracı, orijinal səs, CapCut Beat Shake/Flash və Speed Ramp.
       </p>
     </section>
 
     <section class="upload-card" id="uploadCard">
       <div class="upload-icon">⬆</div>
       <h2 id="uiUploadTitle">Video və ya şəkil seç</h2>
-      <p id="uiUploadSub">MP4, MOV, WebM, JPG, PNG, WebP dəstəklənir • Brauzerdə təhlükəsiz emal</p>
+      <p id="uiUploadSub">MP4, MOV, WebM, JPG, PNG, WebP dəstəklənir • Orijinal səs & tam uzunluq dəstəyi</p>
       <input type="file" id="fileInput" accept="video/*,image/*" class="hidden" />
       <div class="upload-actions">
         <button class="btn btn-white" id="chooseFileBtn">🎬 Video / Şəkil Seç</button>
@@ -652,7 +682,7 @@
         <div class="preview-wrap" id="previewWrap">
           <canvas id="previewCanvas" width="540" height="960"></canvas>
           <span class="tag-label tag-before">Əvvəl</span>
-          <span class="tag-label tag-after">Qadrum AI</span>
+          <span class="tag-label tag-after">Qadrum 4K</span>
           <div class="compare-line" id="compareLine"></div>
           <div class="compare-handle" id="compareHandle">⇆</div>
         </div>
@@ -664,12 +694,12 @@
 
         <div class="meta-grid">
           <div class="meta-box">
-            <span>Format / Bucaq</span>
-            <strong id="metaRes">9:16 • 0°</strong>
+            <span>Format / FPS</span>
+            <strong id="metaRes">9:16 • 60 FPS</strong>
           </div>
           <div class="meta-box">
-            <span>Rampa / Sürət</span>
-            <strong id="metaSpeedZoom">1.0x • 100%</strong>
+            <span>Bitreyt / Rampa</span>
+            <strong id="metaSpeedZoom">12 Mbps • Sabit</strong>
           </div>
           <div class="meta-box">
             <span>CapCut FX / Silmə</span>
@@ -681,10 +711,10 @@
       <div class="panel">
         <div class="ultra-bar">
           <div>
-            <strong>💎 Ultra Keyfiyyət Filtrləri (4K Clarity / Studio Master)</strong>
-            <span>Mikro-kontrast, aydınlıq, rəng dəqiqliyi və 10 Mbps ixrac</span>
+            <strong>💎 TikTok Anti-Compression & Pre-Sharpen</strong>
+            <span>Topaz-stil kənar kəskinləşdirmə + təmiz qara tonlar (Rec.709)</span>
           </div>
-          <button type="button" class="ultra-btn active" id="ultraBoostToggleBtn">✨ Ultra Aktiv</button>
+          <button type="button" class="ultra-btn active" id="ultraBoostToggleBtn">✨ Aktiv</button>
         </div>
 
         <div class="editor-tabs">
@@ -721,15 +751,15 @@
             </button>
           </div>
 
-          <div class="section-label">Yüksək Keyfiyyət & Studio Filtrlər</div>
+          <div class="section-label">Yüksək Keyfiyyət & TikTok Filtrlər</div>
           <div class="grid-3" id="filterRow">
             <button type="button" class="chip-btn active" data-filter="ultra_4k">
-              <strong>💎 Ultra Clarity</strong>
-              <span>Maks. kəskinlik</span>
+              <strong>💎 Topaz 4K Look</strong>
+              <span>Anti-blur kəskinlik</span>
             </button>
             <button type="button" class="chip-btn" data-filter="studio_pro">
-              <strong>🎬 Studio Master</strong>
-              <span>Rec.709 + HDR</span>
+              <strong>🎬 Studio Rec.709</strong>
+              <span>Təmiz SDR rəng</span>
             </button>
             <button type="button" class="chip-btn" data-filter="vivid">
               <strong>Canlı Pro</strong>
@@ -755,16 +785,16 @@
           <div class="section-label">📐 Kadr Formatı (Aspect Ratio)</div>
           <div class="grid-3" id="ratioRow">
             <button type="button" class="chip-btn active" data-ratio="9:16">
-              <strong>9:16 Reels</strong>
-              <span>TikTok / Shorts</span>
+              <strong>9:16 TikTok</strong>
+              <span>1080×1920 Safe</span>
             </button>
             <button type="button" class="chip-btn" data-ratio="1:1">
               <strong>1:1 Kvadrat</strong>
-              <span>Instagram Post</span>
+              <span>1080×1080 Post</span>
             </button>
             <button type="button" class="chip-btn" data-ratio="16:9">
               <strong>16:9 Geniş</strong>
-              <span>YouTube HD</span>
+              <span>1920×1080 HD</span>
             </button>
           </div>
 
@@ -870,23 +900,23 @@
         <div class="ed-pane" id="edAdjust">
           <div class="slider-group">
             <div class="slider-top">
-              <span>AI Kəskinlik / Ultra Aydınlıq</span>
-              <span id="sharpVal">78%</span>
+              <span>Anti-Compression Pre-Sharpen (Kəskinlik)</span>
+              <span id="sharpVal">82%</span>
             </div>
-            <input type="range" id="sharpSlider" min="0" max="100" value="78" />
+            <input type="range" id="sharpSlider" min="0" max="100" value="82" />
           </div>
 
           <div class="slider-group">
             <div class="slider-top">
               <span>Parlaqlıq (Brightness)</span>
-              <span id="brightVal">103%</span>
+              <span id="brightVal">102%</span>
             </div>
-            <input type="range" id="brightSlider" min="60" max="140" value="103" />
+            <input type="range" id="brightSlider" min="60" max="140" value="102" />
           </div>
 
           <div class="slider-group">
             <div class="slider-top">
-              <span>Kontrast (Contrast)</span>
+              <span>Kontrast (Təmiz Qara / Anti-Noise)</span>
               <span id="conVal">+18%</span>
             </div>
             <input type="range" id="conSlider" min="-20" max="50" value="18" />
@@ -895,17 +925,17 @@
           <div class="slider-group">
             <div class="slider-top">
               <span>Doyğunluq (Saturation)</span>
-              <span id="satVal">+22%</span>
+              <span id="satVal">+20%</span>
             </div>
-            <input type="range" id="satSlider" min="-30" max="60" value="22" />
+            <input type="range" id="satSlider" min="-30" max="60" value="20" />
           </div>
 
           <div class="slider-group">
             <div class="slider-top">
               <span>Vinyetka (Vignette)</span>
-              <span id="vigVal">15%</span>
+              <span id="vigVal">12%</span>
             </div>
-            <input type="range" id="vigSlider" min="0" max="80" value="15" />
+            <input type="range" id="vigSlider" min="0" max="80" value="12" />
           </div>
 
           <div class="grid-2">
@@ -921,8 +951,8 @@
           <div class="section-label">AI Avto-Rejimlər (1 Kliklə Hazırla)</div>
           <div class="grid-2">
             <button type="button" class="chip-btn" id="aiAutoEnhanceBtn">
-              <strong>💎 Ultra Keyfiyyət</strong>
-              <span>Maks. aydınlıq + rəng</span>
+              <strong>💎 TikTok 4K Look</strong>
+              <span>Pre-Sharpen + 12 Mbps</span>
             </button>
             <button type="button" class="chip-btn" id="aiDriftPresetBtn">
               <strong>🏎️ Drift Edit Paketi</strong>
@@ -945,11 +975,6 @@
             </div>
             <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
           </div>
-
-          <label class="toggle-row">
-            <span>Anti-Compression Bitreyt Kilidi (10 Mbps)</span>
-            <input type="checkbox" id="bitrateToggle" checked />
-          </label>
         </div>
 
         <!-- TAB 5: OBJECT REMOVAL -->
@@ -975,13 +1000,43 @@
           </p>
         </div>
 
-        <label class="toggle-row" style="margin-top: 8px;">
+        <!-- TIKTOK ANTI-COMPRESSION EXPORT BOX -->
+        <div class="tiktok-box" id="tiktokExportBox">
+          <div class="tiktok-box-head">
+            <strong>🛡️ TikTok Anti-Compression İxrac Ayarları</strong>
+            <span class="tiktok-badge" id="codecBadge">MP4 H.264 Ready</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 8px;">
+            <div>
+              <span class="field-label">Kadr Tezliyi (FPS)</span>
+              <div class="grid-2" id="fpsRow" style="margin-bottom: 0;">
+                <button type="button" class="chip-btn" data-fps="30"><strong>30 FPS</strong><span>Qaranlıq/Detal</span></button>
+                <button type="button" class="chip-btn active" data-fps="60"><strong>60 FPS</strong><span>Axıcı Edit</span></button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Bitreyt (TikTok Safe)</span>
+              <div class="grid-2" id="bitrateRow" style="margin-bottom: 0;">
+                <button type="button" class="chip-btn active" data-bps="12000000"><strong>12 Mbps</strong><span>İdeal Safe</span></button>
+                <button type="button" class="chip-btn" data-bps="15000000"><strong>15 Mbps</strong><span>Max HD</span></button>
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-row" style="margin-bottom: 0;">
+            <span>Tam video uzunluğu + Orijinal Səs (Audio)</span>
+            <input type="checkbox" id="fullAudioToggle" checked />
+          </label>
+        </div>
+
+        <label class="toggle-row">
           <span>Su nişanını sil (Pro / Admin)</span>
           <input type="checkbox" id="noWatermarkToggle" />
         </label>
 
         <button class="btn btn-primary" id="exportBtn" style="margin-top: 6px;">
-          🚀 Ultra Keyfiyyətdə İxrac Et
+          🚀 TikTok Safe 1080p İxrac Et
         </button>
 
         <div class="progress-wrap" id="progressWrap">
@@ -996,7 +1051,8 @@
 
         <div class="download-box" id="downloadBox">
           <p id="downloadSuccessMsg">✅ Hazırdır və yükləməyə hazırdır!</p>
-          <a id="downloadLink" class="btn btn-success" download="qadrum_optimized.webm">
+          <div class="download-tip" id="downloadTip">💡 TikTok-da yükləyərkən: More options → Allow high-quality uploads açıq saxla.</div>
+          <a id="downloadLink" class="btn btn-success" download="qadrum_tiktok_1080p.mp4">
             ⬇ Faylı Yüklə
           </a>
         </div>
@@ -1005,7 +1061,7 @@
   </main>
 
   <footer>
-    <div id="uiFooterText">© 2026 Qadrum.ai — AI Video & Photo Studio</div>
+    <div id="uiFooterText">© 2026 Qadrum.ai — TikTok Anti-Compression & AI Video Studio</div>
     <div class="footer-actions">
       <button class="link-btn" id="resetDemoBtn">Limiti sıfırla (Demo)</button>
       <button class="link-btn" id="footerAdminBtn">🔒 Admin</button>
@@ -1020,13 +1076,13 @@
       <button class="modal-close" data-close="proModal">✕</button>
       <h3 id="proModalTitle">Qadrum.ai Pro-ya keç</h3>
       <p id="proModalDesc">
-        Limitsiz video və şəkil ixracı, su nişansız yükləmə, CapCut FX, Ultra Keyfiyyət filtri və obyekt silmə alətləri əldə et.
+        Limitsiz video və şəkil ixracı, su nişansız yükləmə, TikTok Anti-Compression 60 FPS, CapCut FX və obyekt silmə alətləri əldə et.
       </p>
       <ul class="pro-list">
         <li>✅ Limitsiz video və şəkil optimallaşdırması</li>
-        <li>✅ Su nişanının tam silinməsi</li>
+        <li>✅ TikTok Anti-Compression 1080p 60 FPS + MP4 H.264</li>
         <li>✅ CapCut Beat Shake, Flash, Speed Ramp & Mətn şablonları</li>
-        <li>✅ Ultra Keyfiyyət filtri və 10 Mbps ixrac</li>
+        <li>✅ Su nişanının tam silinməsi və orijinal səs</li>
       </ul>
       <div class="price-box">
         <div>
@@ -1148,12 +1204,12 @@
       telegram: "",
       paymentNote: "Ödəniş etdikdən sonra aktivasiya kodunu yuxarıdakı xanaya yazaraq Pro rejimi aça bilərsən.",
       watermarkText: "Qadrum.ai",
-      defaultSharp: 78,
-      defaultSat: 22,
+      defaultSharp: 82,
+      defaultSat: 20,
       defaultCon: 18,
-      heroBadge: "⚡ Qadrum.ai Studio • Ultra Keyfiyyət + CapCut FX & Speed Ramp",
+      heroBadge: "⚡ Qadrum.ai Studio • TikTok Anti-Compression 1080p 60FPS + CapCut FX",
       heroTitle: "Video və şəkillərini kristal təmiz keyfiyyətdə paylaş",
-      heroDesc: "Ultra Keyfiyyət filtri, CapCut Beat Shake & Flash effektləri, Speed Ramp, dinamik Reels/TikTok başlıqları, kadr formatları və obyekt silmə hamısı bir yerdə.",
+      heroDesc: "TikTok sıxışdırmasına qarşı Anti-Compression Pre-Sharpen, 1080p 30/60 FPS MP4 (H.264) ixracı, orijinal səs, CapCut Beat Shake/Flash və Speed Ramp.",
       uploadTitle: "Video və ya şəkil seç",
       codes: ["QADRUM2026", "PROVIP"]
     };
@@ -1188,7 +1244,12 @@
     let logoClicks = 0;
     let logoTimer = null;
 
-    // Editor states
+    // Cached Web Audio nodes for lossless audio routing during export
+    let audioCtx = null;
+    let audioSourceNode = null;
+    let audioDestNode = null;
+
+    // Editor & Export states
     let ultraQualityBoost = true;
     let activeColorEffect = "none";
     let activeFilter = "ultra_4k";
@@ -1197,6 +1258,8 @@
     let activeSpeedRamp = "normal";
     let activeCaptionStyle = "reels_bold";
     let activeCaptionPos = "bottom";
+    let exportFps = 60;
+    let exportBps = 12_000_000;
     let rotationDeg = 0;
     let flipHorizontal = false;
     let eraseBrushActive = false;
@@ -1233,9 +1296,12 @@
     const speedSliderGroup = document.getElementById("speedSliderGroup");
     const speedRampRow = document.getElementById("speedRampRow");
     const speedRampLabel = document.getElementById("speedRampLabel");
+    const tiktokExportBox = document.getElementById("tiktokExportBox");
+    const codecBadge = document.getElementById("codecBadge");
+    const fullAudioToggle = document.getElementById("fullAudioToggle");
     const downloadSuccessMsg = document.getElementById("downloadSuccessMsg");
+    const downloadTip = document.getElementById("downloadTip");
     const ultraBoostToggleBtn = document.getElementById("ultraBoostToggleBtn");
-    const bitrateToggle = document.getElementById("bitrateToggle");
 
     const sharpSlider = document.getElementById("sharpSlider");
     const brightSlider = document.getElementById("brightSlider");
@@ -1295,8 +1361,28 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastEl._t);
-      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
+      toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
+
+    function detectBestVideoMime() {
+      if (typeof MediaRecorder === "undefined") return { mime: "", ext: "mp4", label: "Fallback" };
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4", label: "MP4 H.264 + AAC" },
+        { mime: "video/mp4;codecs=avc1.42E01E", ext: "mp4", label: "MP4 H.264" },
+        { mime: "video/mp4;codecs=avc1", ext: "mp4", label: "MP4 H.264" },
+        { mime: "video/mp4", ext: "mp4", label: "MP4" },
+        { mime: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM VP9" },
+        { mime: "video/webm;codecs=vp8,opus", ext: "webm", label: "WebM VP8" },
+        { mime: "video/webm", ext: "webm", label: "WebM" }
+      ];
+      for (const c of candidates) {
+        if (MediaRecorder.isTypeSupported(c.mime)) return c;
+      }
+      return { mime: "", ext: "webm", label: "Auto" };
+    }
+
+    const bestCodec = detectBestVideoMime();
+    codecBadge.textContent = bestCodec.label;
 
     function buildTelegramUrl(raw) {
       const cleaned = (raw || "").trim();
@@ -1365,9 +1451,9 @@
       }
 
       adminUsedStat.textContent = `${usedCount} / ${limitNum}`;
-      document.getElementById("metaRes").textContent = `${activeRatio} • ${rotationDeg}°`;
+      document.getElementById("metaRes").textContent = mediaType === "image" ? `${activeRatio} • PNG` : `${activeRatio} • ${exportFps} FPS`;
       const rampLabels = { normal: "Sabit", drift: "Drift", flash_cut: "Flash", smooth_slow: "Slow" };
-      document.getElementById("metaSpeedZoom").textContent = `${rampLabels[activeSpeedRamp] || "Sabit"} • ${Number(speedSlider.value).toFixed(1)}x`;
+      document.getElementById("metaSpeedZoom").textContent = mediaType === "image" ? `Zoom ${zoomSlider.value}%` : `${Math.round(exportBps / 1_000_000)} Mbps • ${rampLabels[activeSpeedRamp] || "Sabit"}`;
       const fxLabels = { none: "Təbii", bass_shake: "Shake", white_flash: "Flash", drift_combo: "Drift FX", rgb_glitch: "RGB", zoom_punch: "Zoom" };
       document.getElementById("metaObjCount").textContent = `${fxLabels[activeBeatFx] || "Təbii"} • ${erasedStrokes.length} zona`;
     }
@@ -1510,7 +1596,7 @@
 
     proBtn.addEventListener("click", () => {
       proModalTitle.textContent = "Qadrum.ai Pro-ya keç";
-      proModalDesc.textContent = "Limitsiz video və şəkil ixracı, CapCut FX, su nişansız yükləmə və bütün AI redaktor alətlərini aç.";
+      proModalDesc.textContent = "Limitsiz video və şəkil ixracı, TikTok Anti-Compression 60 FPS, CapCut FX və su nişansız yükləmə.";
       proCodeError.style.display = "none"; openModal(proModal);
     });
 
@@ -1537,13 +1623,13 @@
     });
 
     function syncUltraBoostUI() {
-      if (ultraQualityBoost) { ultraBoostToggleBtn.textContent = "✨ Ultra Aktiv"; ultraBoostToggleBtn.classList.add("active"); }
-      else { ultraBoostToggleBtn.textContent = "Ultra Bağlı"; ultraBoostToggleBtn.classList.remove("active"); }
+      if (ultraQualityBoost) { ultraBoostToggleBtn.textContent = "✨ Aktiv"; ultraBoostToggleBtn.classList.add("active"); }
+      else { ultraBoostToggleBtn.textContent = "Bağlı"; ultraBoostToggleBtn.classList.remove("active"); }
     }
 
     ultraBoostToggleBtn.addEventListener("click", () => {
       ultraQualityBoost = !ultraQualityBoost; syncUltraBoostUI();
-      showToast(ultraQualityBoost ? "💎 Ultra Keyfiyyət filtri aktivləşdirildi!" : "Ultra Keyfiyyət filtri söndürüldü");
+      showToast(ultraQualityBoost ? "💎 TikTok Anti-Compression Pre-Sharpen aktivləşdirildi!" : "Anti-Compression filtri söndürüldü");
     });
 
     // Editor Tabs
@@ -1553,6 +1639,27 @@
         document.querySelectorAll(".ed-pane").forEach((p) => p.classList.remove("active"));
         tab.classList.add("active"); document.getElementById(tab.dataset.edtab).classList.add("active");
         if (tab.dataset.edtab !== "edErase" && eraseBrushActive) setEraseBrush(false);
+      });
+    });
+
+    // FPS & Bitrate Selectors
+    document.querySelectorAll("#fpsRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#fpsRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        exportFps = parseInt(btn.dataset.fps, 10) || 60;
+        updateStatusUI();
+        showToast(`İxrac sürəti: ${exportFps} FPS`);
+      });
+    });
+
+    document.querySelectorAll("#bitrateRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#bitrateRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        exportBps = parseInt(btn.dataset.bps, 10) || 12_000_000;
+        updateStatusUI();
+        showToast(`TikTok Bitreyt: ${Math.round(exportBps / 1_000_000)} Mbps`);
       });
     });
 
@@ -1627,10 +1734,10 @@
     });
 
     const filterPresets = {
-      ultra_4k: { sharp: 86, sat: 24, con: 20, bright: 104 },
-      studio_pro: { sharp: 76, sat: 20, con: 16, bright: 102 },
-      vivid: { sharp: 74, sat: 38, con: 20, bright: 104 },
-      noir: { sharp: 80, sat: -30, con: 32, bright: 102 },
+      ultra_4k: { sharp: 86, sat: 22, con: 20, bright: 103 },
+      studio_pro: { sharp: 76, sat: 16, con: 15, bright: 101 },
+      vivid: { sharp: 74, sat: 36, con: 20, bright: 104 },
+      noir: { sharp: 82, sat: -30, con: 32, bright: 102 },
       vintage: { sharp: 55, sat: 12, con: 14, bright: 105 },
       matte: { sharp: 60, sat: 6, con: -8, bright: 107 }
     };
@@ -1667,8 +1774,8 @@
     [sharpSlider, brightSlider, conSlider, satSlider, vigSlider, zoomSlider, speedSlider, brushSizeSlider, bpmSlider, fxIntensitySlider].forEach((s) => s.addEventListener("input", updateSliderLabels));
 
     document.getElementById("resetAdjustBtn").addEventListener("click", () => {
-      sharpSlider.value = cfg.defaultSharp; brightSlider.value = 103; conSlider.value = cfg.defaultCon; satSlider.value = cfg.defaultSat;
-      vigSlider.value = 15; zoomSlider.value = 100; speedSlider.value = 1.0; rotationDeg = 0; flipHorizontal = false;
+      sharpSlider.value = cfg.defaultSharp; brightSlider.value = 102; conSlider.value = cfg.defaultCon; satSlider.value = cfg.defaultSat;
+      vigSlider.value = 12; zoomSlider.value = 100; speedSlider.value = 1.0; rotationDeg = 0; flipHorizontal = false;
       activeColorEffect = "none"; activeBeatFx = "none"; activeSpeedRamp = "normal";
       document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
       document.querySelectorAll("#beatFxRow .chip-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
@@ -1677,10 +1784,13 @@
     });
 
     document.getElementById("aiAutoEnhanceBtn").addEventListener("click", () => {
-      ultraQualityBoost = true; syncUltraBoostUI(); sharpSlider.value = 88; brightSlider.value = 105; conSlider.value = 22; satSlider.value = 26; vigSlider.value = 14;
-      activeColorEffect = "teal_orange";
-      document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.ceffect === "teal_orange"));
-      updateSliderLabels(); showToast("💎 Ultra Keyfiyyət rejimi aktivləşdirildi!");
+      ultraQualityBoost = true; syncUltraBoostUI(); sharpSlider.value = 88; brightSlider.value = 103; conSlider.value = 22; satSlider.value = 22; vigSlider.value = 10;
+      activeColorEffect = "none";
+      exportFps = 60; exportBps = 12_000_000;
+      document.querySelectorAll("#fpsRow .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.fps === "60"));
+      document.querySelectorAll("#bitrateRow .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.bps === "12000000"));
+      document.querySelectorAll("#colorEffectRow .swatch-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      updateSliderLabels(); showToast("💎 TikTok 4K Look (Pre-Sharpen + 12 Mbps 60FPS) aktivdir!");
     });
 
     document.getElementById("aiDriftPresetBtn").addEventListener("click", () => {
@@ -1689,7 +1799,7 @@
       activeSpeedRamp = "drift";
       activeCaptionStyle = "drift_badge";
       aiCaptionToggle.checked = true;
-      if (!aiCaptionText.value.trim()) aiCaptionText.value = "QADRUM DRIFT • ULTRA HD";
+      if (!aiCaptionText.value.trim()) aiCaptionText.value = "QADRUM DRIFT • 60FPS";
       bpmSlider.value = 132;
       fxIntensitySlider.value = 82;
       zoomSlider.value = 112;
@@ -1720,7 +1830,7 @@
     uploadCard.addEventListener("dragleave", () => uploadCard.classList.remove("dragover"));
     uploadCard.addEventListener("drop", (e) => { e.preventDefault(); uploadCard.classList.remove("dragover"); const f = e.dataTransfer.files[0]; if (f) f.type.startsWith("image/") ? loadUserImage(f) : f.type.startsWith("video/") && loadUserVideo(f); });
 
-    function loadUserVideo(file) { mediaType = "video"; isDemoMode = false; imageLoaded = false; sourceVideo.src = URL.createObjectURL(file); sourceVideo.playbackRate = Number(speedSlider.value); sourceVideo.play().catch(() => {}); openStudio(); }
+    function loadUserVideo(file) { mediaType = "video"; isDemoMode = false; imageLoaded = false; sourceVideo.src = URL.createObjectURL(file); sourceVideo.muted = true; sourceVideo.loop = true; sourceVideo.playbackRate = Number(speedSlider.value); sourceVideo.play().catch(() => {}); openStudio(); }
     function loadUserImage(file) { mediaType = "image"; isDemoMode = false; sourceVideo.pause(); sourceVideo.removeAttribute("src"); const img = new Image(); img.onload = () => { sourceImage = img; imageLoaded = true; openStudio(); }; img.src = URL.createObjectURL(file); }
 
     demoVideoBtn.addEventListener("click", () => { mediaType = "video"; isDemoMode = true; imageLoaded = false; sourceVideo.pause(); sourceVideo.removeAttribute("src"); openStudio(); });
@@ -1738,10 +1848,14 @@
         studioPanelTitle.textContent = "🖼️ Canlı Şəkil Müqayisəsi & Redaktor";
         playPauseBtn.classList.add("hidden"); speedSliderGroup.classList.add("hidden");
         speedRampRow.classList.add("hidden"); speedRampLabel.classList.add("hidden");
+        tiktokExportBox.classList.add("hidden");
+        exportBtn.textContent = "🚀 Ultra Keyfiyyətli Şəkil İxrac Et";
       } else {
-        studioPanelTitle.textContent = "🎬 Canlı Video Müqayisəsi & CapCut FX";
+        studioPanelTitle.textContent = "🎬 Canlı Video & TikTok 4K Look";
         playPauseBtn.classList.remove("hidden"); speedSliderGroup.classList.remove("hidden");
         speedRampRow.classList.remove("hidden"); speedRampLabel.classList.remove("hidden");
+        tiktokExportBox.classList.remove("hidden");
+        exportBtn.textContent = "🚀 TikTok Safe 1080p İxrac Et";
         isPlaying = true; playPauseBtn.textContent = "⏸ Dayandır";
       }
       applyAspectRatio(activeRatio);
@@ -1767,20 +1881,14 @@
     function getEffectiveSpeedMultiplier(clockSec) {
       const base = Number(speedSlider.value) || 1.0;
       if (activeSpeedRamp === "normal") return base;
-      const cycle = (clockSec % 3.2) / 3.2; // 3.2s ramp cycle
+      const cycle = (clockSec % 3.2) / 3.2;
       if (activeSpeedRamp === "drift") {
-        // Fast entry -> dramatic slow-mo apex -> fast exit
         if (cycle < 0.3) return Math.min(2.5, base * 1.65);
         if (cycle < 0.72) return Math.max(0.45, base * 0.52);
         return Math.min(2.5, base * 1.55);
       }
-      if (activeSpeedRamp === "flash_cut") {
-        // Slow build -> sudden burst
-        return cycle < 0.65 ? Math.max(0.45, base * 0.6) : Math.min(2.6, base * 1.9);
-      }
-      if (activeSpeedRamp === "smooth_slow") {
-        return Math.max(0.4, base * 0.6);
-      }
+      if (activeSpeedRamp === "flash_cut") return cycle < 0.65 ? Math.max(0.45, base * 0.6) : Math.min(2.6, base * 1.9);
+      if (activeSpeedRamp === "smooth_slow") return Math.max(0.4, base * 0.6);
       return base;
     }
 
@@ -1789,8 +1897,7 @@
       const bpm = Number(bpmSlider.value) || 128;
       const intensity = (Number(fxIntensitySlider.value) || 75) / 100;
       const beatPeriod = 60 / bpm;
-      const phase = (clockSec % beatPeriod) / beatPeriod; // 0..1
-      // Sharp exponential decay on beat hit
+      const phase = (clockSec % beatPeriod) / beatPeriod;
       const pulse = Math.pow(1 - phase, 4.2) * intensity;
 
       let dx = 0, dy = 0, rot = 0, zoomAdd = 0, flashAlpha = 0, rgbOffset = 0;
@@ -1803,12 +1910,8 @@
       if (activeBeatFx === "white_flash" || activeBeatFx === "drift_combo") {
         flashAlpha = Math.min(0.65, pulse * (activeBeatFx === "white_flash" ? 0.65 : 0.42));
       }
-      if (activeBeatFx === "rgb_glitch" || activeBeatFx === "drift_combo") {
-        rgbOffset = 10 * pulse;
-      }
-      if (activeBeatFx === "zoom_punch") {
-        zoomAdd = 0.14 * pulse;
-      }
+      if (activeBeatFx === "rgb_glitch" || activeBeatFx === "drift_combo") rgbOffset = 10 * pulse;
+      if (activeBeatFx === "zoom_punch") zoomAdd = 0.14 * pulse;
       return { pulse, dx, dy, rot, zoomAdd, flashAlpha, rgbOffset };
     }
 
@@ -1821,13 +1924,13 @@
       }
       const titleSize = Math.round(Math.min(w, h) * 0.064);
       targetCtx.fillStyle = "rgba(255,255,255,0.92)"; targetCtx.font = `800 ${titleSize}px -apple-system, sans-serif`; targetCtx.textAlign = "center"; targetCtx.fillText("QADRUM AI STUDIO", w / 2, h * 0.44);
-      targetCtx.fillStyle = "#22d3ee"; targetCtx.font = `600 ${Math.round(titleSize * 0.5)}px -apple-system, sans-serif`; targetCtx.fillText("CAPCUT FX • ULTRA HD • SPEED RAMP", w / 2, h * 0.50);
+      targetCtx.fillStyle = "#22d3ee"; targetCtx.font = `600 ${Math.round(titleSize * 0.48)}px -apple-system, sans-serif`; targetCtx.fillText("TIKTOK ANTI-COMPRESSION • 60FPS", w / 2, h * 0.50);
     }
 
     function getEnhancedFilterString() {
-      const sat = Math.max(0, 100 + Number(satSlider.value) + (activeFilter === "vivid" ? 12 : 0) + (ultraQualityBoost ? 8 : 0));
-      const con = Math.max(40, 100 + Number(conSlider.value) + Math.round(Number(sharpSlider.value) * 0.16) + (ultraQualityBoost ? 8 : 0));
-      const bright = Math.max(50, Number(brightSlider.value) + Math.round(Number(sharpSlider.value) * 0.03) + (ultraQualityBoost ? 2 : 0));
+      const sat = Math.max(0, 100 + Number(satSlider.value) + (activeFilter === "vivid" ? 12 : 0) + (ultraQualityBoost ? 6 : 0));
+      const con = Math.max(40, 100 + Number(conSlider.value) + Math.round(Number(sharpSlider.value) * 0.14) + (ultraQualityBoost ? 8 : 0));
+      const bright = Math.max(50, Number(brightSlider.value) + (ultraQualityBoost ? 1 : 0));
       let hue = 0;
       if (activeColorEffect === "teal_orange") hue = -14;
       if (activeColorEffect === "cyber_neon") hue = 32;
@@ -1837,11 +1940,27 @@
       return `brightness(${bright}%) contrast(${con}%) saturate(${sat}%) hue-rotate(${hue}deg)`;
     }
 
-    function applyUltraMicroContrastPass(targetCtx, w, h, drawSourceFn) {
+    // Anti-Compression Pre-Sharpen: dual-pass micro-contrast & edge clarity engineered to survive TikTok H.264 softening
+    function applyAntiCompressionPreSharpen(targetCtx, w, h, drawSourceFn) {
       if (!ultraQualityBoost) return;
       const sharpAmt = Math.min(1, Number(sharpSlider.value) / 100);
       if (sharpAmt <= 0.05) return;
-      targetCtx.save(); targetCtx.globalCompositeOperation = "overlay"; targetCtx.globalAlpha = (0.12 + sharpAmt * 0.16).toFixed(2); targetCtx.filter = "contrast(138%) brightness(102%)"; drawSourceFn(targetCtx); targetCtx.restore();
+
+      // Pass 1: Crisp micro-contrast (deepens blacks & pops midtone edges to prevent banding)
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = "overlay";
+      targetCtx.globalAlpha = (0.14 + sharpAmt * 0.18).toFixed(2);
+      targetCtx.filter = "contrast(142%) brightness(101%)";
+      drawSourceFn(targetCtx);
+      targetCtx.restore();
+
+      // Pass 2: Subtle high-clarity soft-light pass for "Topaz 4K" perceived sharpness
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = "soft-light";
+      targetCtx.globalAlpha = (0.10 + sharpAmt * 0.14).toFixed(2);
+      targetCtx.filter = "contrast(130%) saturate(110%)";
+      drawSourceFn(targetCtx);
+      targetCtx.restore();
     }
 
     function applyColorGradeOverlay(targetCtx, w, h) {
@@ -1949,7 +2068,6 @@
       const renderEnhancedLayer = () => {
         targetCtx.save(); targetCtx.filter = getEnhancedFilterString(); drawSource(targetCtx, true, 0); targetCtx.restore();
 
-        // CapCut RGB Split / Glitch overlay on beat
         if (beat.rgbOffset > 0.5) {
           targetCtx.save();
           targetCtx.globalCompositeOperation = "screen";
@@ -1961,11 +2079,10 @@
           targetCtx.restore();
         }
 
-        applyUltraMicroContrastPass(targetCtx, w, h, (c) => drawSource(c, true, 0));
+        applyAntiCompressionPreSharpen(targetCtx, w, h, (c) => drawSource(c, true, 0));
         applyObjectRemoval(targetCtx, w, h, (c) => drawSource(c, true, 0));
         applyColorGradeOverlay(targetCtx, w, h);
 
-        // CapCut White Flash overlay
         if (beat.flashAlpha > 0.02) {
           targetCtx.save();
           targetCtx.fillStyle = `rgba(255, 255, 255, ${beat.flashAlpha.toFixed(2)})`;
@@ -1995,11 +2112,9 @@
       const dt = Math.min(0.1, (now - lastTick) / 1000);
       lastTick = now;
 
-      if (isPlaying || mediaType === "image") {
-        fxClock += dt;
-      }
+      if (isPlaying || mediaType === "image") fxClock += dt;
 
-      if (mediaType === "video" && isPlaying) {
+      if (mediaType === "video" && isPlaying && !isExporting) {
         const effSpeed = getEffectiveSpeedMultiplier(fxClock);
         demoTime += dt * 1.5 * effSpeed;
         if (!isDemoMode && sourceVideo.src && !sourceVideo.paused) {
@@ -2013,6 +2128,24 @@
       animFrameId = requestAnimationFrame(renderLoop);
     }
 
+    function getAudioCaptureTracks() {
+      if (isDemoMode || !fullAudioToggle.checked) return [];
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return [];
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          audioSourceNode = audioCtx.createMediaElementSource(sourceVideo);
+          audioDestNode = audioCtx.createMediaStreamDestination();
+          audioSourceNode.connect(audioDestNode);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioDestNode.stream.getAudioTracks();
+      } catch (e) {
+        return [];
+      }
+    }
+
     exportBtn.addEventListener("click", async () => {
       if (isExporting) return;
       const limitNum = Math.max(0, Number(cfg.freeLimit) || 0);
@@ -2024,8 +2157,8 @@
 
       const spec = RATIO_MAP[activeRatio] || RATIO_MAP["9:16"];
       isExporting = true; exportBtn.disabled = true; downloadBox.classList.remove("active"); progressWrap.classList.add("active");
-      progressStatus.textContent = mediaType === "image" ? "Ultra keyfiyyətdə şəkil emal olunur..." : "CapCut FX & Ultra keyfiyyət emal olunur...";
-      progressFill.style.width = "15%"; progressPct.textContent = "15%";
+      progressStatus.textContent = mediaType === "image" ? "Ultra keyfiyyətdə şəkil emal olunur..." : `TikTok Safe (${spec.ew}×${spec.eh} • ${exportFps}FPS • ${bestCodec.label})...`;
+      progressFill.style.width = "10%"; progressPct.textContent = "10%";
 
       if (mediaType === "image") {
         const imgCanvas = document.createElement("canvas"); imgCanvas.width = spec.ew; imgCanvas.height = spec.eh;
@@ -2034,38 +2167,100 @@
         downloadLink.href = imgCanvas.toDataURL("image/png");
         downloadLink.download = `qadrum_${activeRatio.replace(":", "x")}_ultra.png`;
         downloadSuccessMsg.textContent = "✅ Ultra keyfiyyətli şəkil hazırdır!";
+        downloadTip.textContent = "💡 Tam keyfiyyətli PNG kimi yadda saxlanır.";
         finishExport(); return;
       }
 
-      const expCanvas = document.createElement("canvas"); expCanvas.width = spec.ew; expCanvas.height = spec.eh; const expCtx = expCanvas.getContext("2d");
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
-      const chunks = []; let recorder;
-      try { recorder = new MediaRecorder(expCanvas.captureStream(30), { mimeType, videoBitsPerSecond: bitrateToggle.checked ? 10_000_000 : 5_000_000 }); } catch (err) { simulateExportFallback(); return; }
+      const expCanvas = document.createElement("canvas");
+      expCanvas.width = spec.ew;
+      expCanvas.height = spec.eh;
+      const expCtx = expCanvas.getContext("2d");
+
+      const videoStream = expCanvas.captureStream(exportFps);
+      const audioTracks = getAudioCaptureTracks();
+      const combinedTracks = [...videoStream.getVideoTracks(), ...audioTracks];
+      const combinedStream = new MediaStream(combinedTracks);
+
+      const recOptions = { videoBitsPerSecond: exportBps };
+      if (bestCodec.mime) recOptions.mimeType = bestCodec.mime;
+
+      const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(combinedStream, recOptions);
+      } catch (err) {
+        try {
+          recorder = new MediaRecorder(expCanvas.captureStream(30), { videoBitsPerSecond: exportBps });
+        } catch (err2) {
+          simulateExportFallback();
+          return;
+        }
+      }
 
       recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeType });
+        if (!isDemoMode) {
+          sourceVideo.muted = true;
+          sourceVideo.loop = true;
+          if (isPlaying) sourceVideo.play().catch(() => {});
+        }
+        const finalType = bestCodec.mime || "video/mp4";
+        const blob = new Blob(chunks, { type: finalType });
         downloadLink.href = URL.createObjectURL(blob);
-        downloadLink.download = mimeType.includes("mp4") ? `qadrum_capcut_${activeRatio.replace(":", "x")}.mp4` : `qadrum_capcut_${activeRatio.replace(":", "x")}.webm`;
-        downloadSuccessMsg.textContent = "✅ CapCut FX + Ultra keyfiyyətli video hazırdır!";
+        downloadLink.download = `qadrum_tiktok_${spec.ew}x${spec.eh}_${exportFps}fps.${bestCodec.ext}`;
+        downloadSuccessMsg.textContent = `✅ TikTok Safe Video Hazırdır (${spec.ew}×${spec.eh} • ${exportFps}FPS • ${Math.round(exportBps / 1_000_000)} Mbps)`;
+        downloadTip.textContent = "💡 TikTok-da paylaşarkən: More options → Allow high-quality uploads açıq saxla.";
         finishExport();
       };
-      recorder.start();
 
-      const durationMs = (!isDemoMode && sourceVideo.duration && isFinite(sourceVideo.duration)) ? Math.min(sourceVideo.duration * 1000, 8000) : 3800;
-      if (!isDemoMode) { sourceVideo.currentTime = 0; await sourceVideo.play().catch(() => {}); }
+      const useFullDuration = fullAudioToggle.checked;
+      const rawDurationMs = (!isDemoMode && sourceVideo.duration && isFinite(sourceVideo.duration))
+        ? (useFullDuration ? Math.min(sourceVideo.duration * 1000, 180000) : Math.min(sourceVideo.duration * 1000, 8000))
+        : 4000;
+
+      let finishedByEnded = false;
+      const onVideoEnded = () => { finishedByEnded = true; };
+
+      if (!isDemoMode) {
+        sourceVideo.loop = false;
+        sourceVideo.muted = !fullAudioToggle.checked;
+        sourceVideo.currentTime = 0;
+        sourceVideo.addEventListener("ended", onVideoEnded, { once: true });
+        await sourceVideo.play().catch(() => {});
+      }
+
+      recorder.start(250);
       const startTime = performance.now();
 
       function stepExport(now) {
         const elapsed = now - startTime;
         const expSec = elapsed / 1000;
-        const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
-        progressFill.style.width = `${pct}%`; progressPct.textContent = `${pct}%`;
         const effSpeed = getEffectiveSpeedMultiplier(expSec);
-        if (isDemoMode) demoTime += 0.04 * effSpeed;
+
+        let pct;
+        if (!isDemoMode && sourceVideo.duration && isFinite(sourceVideo.duration) && useFullDuration) {
+          pct = Math.min(99, Math.round((sourceVideo.currentTime / sourceVideo.duration) * 100));
+        } else {
+          pct = Math.min(99, Math.round((elapsed / rawDurationMs) * 100));
+        }
+        progressFill.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+
+        if (isDemoMode) demoTime += (1 / exportFps) * 1.5 * effSpeed;
         else if (!sourceVideo.paused) { try { sourceVideo.playbackRate = effSpeed; } catch (e) {} }
+
         drawFrame(expCtx, expCanvas.width, expCanvas.height, true, expSec);
-        if (elapsed < durationMs) requestAnimationFrame(stepExport); else recorder.stop();
+
+        const reachedLimit = isDemoMode
+          ? elapsed >= rawDurationMs
+          : (finishedByEnded || sourceVideo.ended || (!useFullDuration && elapsed >= rawDurationMs) || elapsed >= 185000);
+
+        if (!reachedLimit) {
+          requestAnimationFrame(stepExport);
+        } else {
+          if (!isDemoMode) sourceVideo.removeEventListener("ended", onVideoEnded);
+          if (recorder.state !== "inactive") recorder.stop();
+        }
       }
       requestAnimationFrame(stepExport);
     });
@@ -2077,7 +2272,7 @@
 
     function finishExport() {
       if (!isAdmin && !isPro) { usedCount += 1; localStorage.setItem("qadrum_used", String(usedCount)); }
-      updateStatusUI(); progressStatus.textContent = "Tamamlandı!"; progressFill.style.width = "100%"; progressPct.textContent = "100%"; downloadBox.classList.add("active"); isExporting = false; exportBtn.disabled = false; showToast("✅ Hazırlandı!");
+      updateStatusUI(); progressStatus.textContent = "Tamamlandı!"; progressFill.style.width = "100%"; progressPct.textContent = "100%"; downloadBox.classList.add("active"); isExporting = false; exportBtn.disabled = false; showToast("✅ TikTok Safe ixrac tamamlandı!");
     }
 
     sharpSlider.value = cfg.defaultSharp; satSlider.value = cfg.defaultSat; conSlider.value = cfg.defaultCon;
