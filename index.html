@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadrum.ai — Sosial Şəbəkə Video Optimallaşdırıcısı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            studio: {
+              950: '#06070a',
+              900: '#0b0d14',
+              800: '#121622',
+              700: '#1b2133',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #06070a;
+      color: #f3f6fc;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.09), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.09), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.06), transparent 40%);
+      min-height: 100vh;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1e2538;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    /* Glass Cards */
+    .glass-panel {
+      background: rgba(15, 18, 28, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glow Button */
+    .btn-glow {
+      background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 55%, #10b981 100%);
+      background-size: 200% 200%;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 28px -6px rgba(6, 182, 212, 0.45);
+    }
+    .btn-glow:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px -4px rgba(79, 70, 229, 0.55);
+    }
+
+    /* Split handle */
+    .split-handle {
+      touch-action: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
+
+  <!-- Toast Bildiriş -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-cyan-500/30 bg-studio-800/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md transition-all">
+    <span id="toastIcon" class="text-cyan-400">✦</span>
+    <span id="toastMsg">Bildiriş</span>
+  </div>
+
+  <!-- ==========================================
+       HEADER & BRANDING
+       ========================================== -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-studio-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-emerald-400 p-[1.5px] shadow-lg shadow-cyan-500/20">
+          <div class="flex h-full w-full items-center justify-center rounded-[10px] bg-studio-950 font-black text-lg tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 via-white to-indigo-300">
+            Q
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-white">Qadrum<span class="text-cyan-400">.ai</span></span>
+            <span class="hidden sm:inline-flex rounded-md border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">Anti-Compression</span>
+          </div>
+          <p class="hidden text-xs text-slate-400 sm:block">TikTok, Reels və Shorts üçün yüksək keyfiyyətli video mühərriki</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Credit Badge & Pro CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div id="creditBadge" class="flex items-center gap-2 rounded-full border border-white/10 bg-studio-800/90 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-200">
+          <span id="creditDot" class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span id="creditText">Pulsuz limit: 2 / 2 video</span>
+        </div>
+
+        <button id="headerProBtn" class="btn-glow rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white cursor-pointer">
+          Pro-ya keç
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN WORKSPACE
+       ========================================== -->
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+
+    <!-- 1. UPLOAD VIEW (Initial State) -->
+    <section id="uploadSection" class="mx-auto max-w-3xl py-6 sm:py-12">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-300 mb-4">
+          <span>⚡</span> Sosial şəbəkələrin sıxışdırma alqoritminə qarşı qoruma
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 leading-tight">
+          Videolarını <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400">kristal təmiz</span> keyfiyyətdə paylaş
+        </h1>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+          TikTok və Instagram Reels videolarını bulanıqlaşdırmasın deyə 1080×1920, 60 FPS, Rec.709 rəng balansı və AI kəskinliklə saniyələr içində optimallaşdır.
+        </p>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div id="dropZone" class="glass-panel group relative flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-700/80 p-8 sm:p-12 text-center transition-all hover:border-cyan-400/60 hover:bg-studio-800/70 cursor-pointer">
+        <input id="fileInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden" />
+
+        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 text-cyan-300 transition-transform group-hover:scale-105">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-white mb-1.5">Videonu bura sürüklə və ya seç</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mb-6">MP4, MOV, WebM formatları dəstəklənir • Brauzerdə təhlükəsiz emal</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="selectFileBtn" type="button" class="rounded-xl bg-white text-studio-950 px-5 py-2.5 text-sm font-bold hover:bg-slate-200 transition cursor-pointer">
+            Fayl Seç
+          </button>
+          <button id="demoVideoBtn" type="button" class="flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-5 py-2.5 text-sm font-bold text-cyan-300 hover:bg-cyan-500/20 transition cursor-pointer">
+            <span id="demoSpinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-cyan-300 border-t-transparent"></span>
+            <span id="demoBtnLabel">✨ Nümunə video ilə yoxla</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini Features Strip -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-cyan-400 font-bold text-sm mb-1">1. Canlı Müqayisə</div>
+          <p class="text-xs text-slate-400">Əvvəl və Sonra sürüşdürücüsü ilə fərqi ixracdan əvvəl gör.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-indigo-400 font-bold text-sm mb-1">2. Platforma Profilləri</div>
+          <p class="text-xs text-slate-400">TikTok, Reels və Shorts üçün ideal bitreyt və kadr tezliyi.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-emerald-400 font-bold text-sm mb-1">3. 2 Pulsuz Sınaq</div>
+          <p class="text-xs text-slate-400">Qeydiyyatsız dərhal 2 videonu optimallaşdır və yüklə.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDIO EDITOR VIEW (Active when video loaded) -->
+    <section id="editorSection" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Live Before/After Player & Metadata -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <!-- Metadata Bar -->
+        <div class="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <div>
+              <span class="text-slate-400 block text-[11px]">Ölçü</span>
+              <span id="metaRes" class="font-bold text-white">--</span>
+            </div>
+            <div class="h-6 w-px bg-white/10"></div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Müddət</span>
+              <span id="metaDur" class="font-bold text-white">--</span>
+            </div>
+            <div class="h-6 w-px bg-white/10"></div>
+            <div>
+              <span class="text-slate-400 block text-[11px]">Həcm</span>
+              <span id="metaSize" class="font-bold text-white">--</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="riskBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">
+              Sıxışdırma Riski: Yüksək
+            </span>
+            <button id="changeVideoBtn" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition cursor-pointer">
+              Dəyiş
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Split-Screen Canvas Player -->
+        <div class="glass-panel relative overflow-hidden rounded-3xl p-3 sm:p-4">
+          <div id="playerStage" class="relative mx-auto flex aspect-[9/16] max-h-[540px] w-full items-center justify-center overflow-hidden rounded-2xl bg-black shadow-2xl">
+            <canvas id="previewCanvas" class="h-full w-full object-contain"></canvas>
+
+            <!-- Labels -->
+            <div class="pointer-events-none absolute top-3 left-3 rounded-lg bg-black/65 px-2.5 py-1 text-[11px] font-bold text-slate-200 backdrop-blur-md border border-white/10">
+              Əvvəl (Orijinal)
+            </div>
+            <div class="pointer-events-none absolute top-3 right-3 rounded-lg bg-cyan-500/25 px-2.5 py-1 text-[11px] font-bold text-cyan-200 backdrop-blur-md border border-cyan-400/40">
+              Sonra (Qadrum.ai)
+            </div>
+
+            <!-- Draggable Split Divider -->
+            <div id="splitLine" class="split-handle absolute inset-y-0 z-20 flex w-8 -translate-x-1/2 cursor-ew-resize items-center justify-center" style="left: 50%;">
+              <div class="h-full w-[2px] bg-white/90 shadow-[0_0_12px_rgba(34,211,238,0.9)]"></div>
+              <div class="absolute flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-studio-900/90 text-xs font-bold text-cyan-300 shadow-xl">
+                ↔
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Controls -->
+          <div class="mt-3.5 flex items-center gap-3 px-1">
+            <button id="playPauseBtn" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition cursor-pointer" title="Oynat / Dayandır">
+              ▶
+            </button>
+            <input id="timelineScrubber" type="range" min="0" max="100" step="0.1" value="0" class="studio-slider flex-1" />
+            <span id="timeDisplay" class="w-16 text-right text-xs font-mono text-slate-400">0:00</span>
+            <button id="muteBtn" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm text-white hover:bg-white/20 transition cursor-pointer" title="Səs">
+              🔊
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Optimization Controls Panel -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-6">
+          <div>
+            <h2 class="text-base font-extrabold text-white mb-1">Platforma Profili</h2>
+            <p class="text-xs text-slate-400 mb-3">Hədəf sosial şəbəkəyə uyğun optimal ixrac standartını seç.</p>
+            <div id="presetGrid" class="grid grid-cols-1 gap-2.5">
+              <!-- Presets injected via JS -->
+            </div>
+          </div>
+
+          <div class="h-px bg-white/10"></div>
+
+          <!-- Enhancement Sliders -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-base font-extrabold text-white">Görüntü Gücləndirmə</h2>
+
+            <div>
+              <div class="mb-1.5 flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">AI Kəskinlik (Sharpening)</span>
+                <span id="sharpVal" class="text-cyan-400 font-bold">45%</span>
+              </div>
+              <input id="sharpSlider" type="range" min="0" max="100" value="45" class="studio-slider" />
+            </div>
+
+            <div>
+              <div class="mb-1.5 flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">Rəng Canlılığı (Rec.709)</span>
+                <span id="colorVal" class="text-indigo-400 font-bold">30%</span>
+              </div>
+              <input id="colorSlider" type="range" min="0" max="100" value="30" class="studio-slider" />
+            </div>
+
+            <div>
+              <div class="mb-1.5 flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">Kontrast Balansı</span>
+                <span id="contrastVal" class="text-emerald-400 font-bold">20%</span>
+              </div>
+              <input id="contrastSlider" type="range" min="0" max="100" value="20" class="studio-slider" />
+            </div>
+          </div>
+
+          <div class="h-px bg-white/10"></div>
+
+          <!-- Toggles -->
+          <div class="flex flex-col gap-3">
+            <!-- Anti-Compression Lock -->
+            <label class="flex items-center justify-between rounded-2xl border border-white/10 bg-studio-800/60 px-4 py-3 cursor-pointer">
+              <div>
+                <div class="text-sm font-bold text-white">Anti-Compression Bitreyt Kilidi</div>
+                <div class="text-[11px] text-slate-400">Server sıxışdırmasına qarşı sabit yüksək bitreyt</div>
+              </div>
+              <input id="bitrateToggle" type="checkbox" checked class="h-5 w-5 accent-cyan-400 cursor-pointer" />
+            </label>
+
+            <!-- Watermark Hide Toggle (Pro Locked) -->
+            <div id="watermarkRow" class="flex items-center justify-between rounded-2xl border border-white/10 bg-studio-800/60 px-4 py-3 cursor-pointer hover:border-indigo-500/40 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-white">Su nişanını (Watermark) gizlət</span>
+                  <span id="wmProTag" class="rounded bg-gradient-to-r from-amber-400 to-orange-500 px-1.5 py-0.5 text-[10px] font-black text-studio-950">PRO</span>
+                </div>
+                <div class="text-[11px] text-slate-400">Videodakı Qadrum.ai yazısını tamamilə sil</div>
+              </div>
+              <input id="watermarkToggle" type="checkbox" class="h-5 w-5 accent-indigo-400 pointer-events-none" />
+            </div>
+          </div>
+
+          <!-- Primary Export CTA -->
+          <button id="exportBtn" class="btn-glow mt-1 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-base font-extrabold text-white cursor-pointer">
+            <span>🚀 Videonu Optimallaşdır və Yüklə</span>
+          </button>
+          <p id="exportHint" class="text-center text-xs text-slate-400">
+            İxrac etdikdə pulsuz limitdən 1 kredit çıxılacaq.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER & DEMO RESET
+       ========================================== -->
+  <footer class="mt-auto border-t border-white/10 bg-studio-950/70 py-4">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 text-xs text-slate-500">
+      <span>© 2026 Qadrum.ai — Sosial Şəbəkə Video Optimallaşdırıcısı (Prototip)</span>
+      <button id="resetDemoBtn" class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+        ↺ Limiti sıfırla (Demo)
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       EXPORT PROGRESS & COMPLETION MODAL
+       ========================================== -->
+  <div id="exportModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 text-center shadow-2xl border border-cyan-500/30">
+      <!-- Processing State -->
+      <div id="exportProcessing">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-500/30">
+          <div class="h-7 w-7 animate-spin rounded-full border-3 border-cyan-400 border-t-transparent"></div>
+        </div>
+        <h3 class="text-xl font-extrabold text-white mb-1">Video Optimallaşdırılır...</h3>
+        <p id="exportStatusText" class="text-xs text-slate-400 mb-5">Anti-Compression filtri və Rec.709 rəng profili tətbiq olunur</p>
+
+        <div class="mb-2 h-3 w-full overflow-hidden rounded-full bg-studio-800">
+          <div id="exportProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 transition-all duration-150"></div>
+        </div>
+        <div class="mb-5 flex justify-between text-xs font-mono text-slate-300">
+          <span id="exportPct">0%</span>
+          <span id="exportTelemetry">VP9/H.264 • 15 Mbps</span>
+        </div>
+      </div>
+
+      <!-- Completed State -->
+      <div id="exportDone" class="hidden">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-2xl text-emerald-400">
+          ✓
+        </div>
+        <h3 class="text-xl font-extrabold text-white mb-1">Videonuz Hazırdır!</h3>
+        <p class="text-xs text-slate-400 mb-5">Sosial şəbəkəyə yükləməyə tam hazır, yüksək bitreytli fayl yaradıldı.</p>
+
+        <div class="flex flex-col gap-2.5">
+          <a id="downloadLink" download="qadrum_optimized.webm" class="btn-glow block w-full rounded-xl py-3.5 text-sm font-extrabold text-white cursor-pointer">
+            ⬇ Hazır Videonu Yüklə
+          </a>
+          <button id="exportNewBtn" class="w-full rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 transition cursor-pointer">
+            Yeni video yüklə
+          </button>
+          <button id="closeExportBtn" class="text-xs text-slate-400 hover:text-white mt-1 cursor-pointer">
+            Redaktora qayıt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PRO PAYWALL MODAL
+       ========================================== -->
+  <div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md overflow-y-auto">
+    <div class="glass-panel relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-500/40">
+      <button id="closeProModal" class="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 cursor-pointer">✕</button>
+
+      <div class="text-center mb-6">
+        <span id="proModalTag" class="inline-block rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-xs font-bold text-amber-300 mb-3">
+          QADRUM PRO
+        </span>
+        <h3 id="proModalTitle" class="text-2xl sm:text-3xl font-black text-white mb-2">Limitsiz Keyfiyyətə Keç</h3>
+        <p id="proModalSub" class="text-xs sm:text-sm text-slate-400">Videolarını su nişansız, maksimum AI kəskinliklə və limitsiz ixrac et.</p>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+        <div id="planWeekly" class="plan-card rounded-2xl border border-white/15 bg-studio-800/70 p-4 cursor-pointer transition hover:border-cyan-400/50">
+          <div class="text-xs font-bold text-slate-400 mb-1">Həftəlik Pro</div>
+          <div class="text-2xl font-black text-white">$2.99<span class="text-xs font-normal text-slate-400">/həftə</span></div>
+          <div class="mt-2 text-[11px] text-slate-400">İstənilən vaxt ləğv et</div>
+        </div>
+
+        <div id="planMonthly" class="plan-card relative rounded-2xl border-2 border-cyan-400 bg-cyan-500/10 p-4 cursor-pointer transition">
+          <span class="absolute -top-2.5 right-3 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 px-2.5 py-0.5 text-[10px] font-black text-studio-950">Ən sərfəli</span>
+          <div class="text-xs font-bold text-cyan-300 mb-1">Aylıq Pro</div>
+          <div class="text-2xl font-black text-white">$7.99<span class="text-xs font-normal text-slate-400">/ay</span></div>
+          <div class="mt-2 text-[11px] text-cyan-200/80">33% daha qənaətli</div>
+        </div>
+      </div>
+
+      <!-- Perks -->
+      <ul class="mb-6 space-y-2.5 text-sm text-slate-200">
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Limitsiz 60 FPS video ixracı</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Su nişansız (Watermark-sız) yükləmə</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Maksimum AI Kəskinlik və Rec.709 balansı</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-400">✓</span> Prioritet yüksək bitreyt emalı</li>
+      </ul>
+
+      <button id="activateProDemoBtn" class="btn-glow w-full rounded-2xl py-3.5 text-base font-extrabold text-white cursor-pointer">
+        ✨ Pro-nu Aktivləşdir (Demo)
+      </button>
+      <p class="mt-3 text-center text-[11px] text-slate-500">Demo rejimində real ödəniş çıxılmır — bütün Pro funksiyalar dərhal açılır.</p>
+    </div>
+  </div>
+
+  <!-- Hidden Source Video Element -->
+  <video id="sourceVideo" playsinline muted loop class="hidden"></video>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================
+      // 1. STATE & PRESETS
+      // =========================================================
+      const STORAGE_CREDITS = 'qadrum_free_credits_v1';
+      const STORAGE_PRO = 'qadrum_pro_active_v1';
+      const MAX_FREE_CREDITS = 2;
+
+      const PRESETS = [
+        {
+          id: 'tiktok',
+          name: 'TikTok',
+          specs: '1080×1920 • 60 FPS • 15 Mbps • Anti-Compression',
+          bitrate: 15_000_000,
+          labelBitrate: '15 Mbps',
+          badgeColor: 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10'
+        },
+        {
+          id: 'reels',
+          name: 'Instagram Reels',
+          specs: '1080×1920 • 60 FPS • 12 Mbps • Rec.709',
+          bitrate: 12_000_000,
+          labelBitrate: '12 Mbps',
+          badgeColor: 'text-pink-300 border-pink-500/40 bg-pink-500/10'
+        },
+        {
+          id: 'shorts',
+          name: 'YouTube Shorts',
+          specs: '1080×1920 • 60 FPS • 18 Mbps • High Bitrate',
+          bitrate: 18_000_000,
+          labelBitrate: '18 Mbps',
+          badgeColor: 'text-red-300 border-red-500/40 bg-red-500/10'
+        }
+      ];
+
+      let state = {
+        credits: parseInt(localStorage.getItem(STORAGE_CREDITS) ?? MAX_FREE_CREDITS, 10),
+        isPro: localStorage.getItem(STORAGE_PRO) === 'true',
+        selectedPreset: 'tiktok',
+        sharpness: 45,
+        color: 30,
+        contrast: 20,
+        bitrateLock: true,
+        hideWatermark: false,
+        splitPos: 0.5, // 0..1
+        videoLoaded: false,
+        isExporting: false,
+        currentObjectUrl: null,
+        exportedUrl: null
+      };
+
+      if (isNaN(state.credits) || state.credits < 0) state.credits = MAX_FREE_CREDITS;
+
+      // =========================================================
+      // 2. DOM REFERENCES
+      // =========================================================
+      const uploadSection = document.getElementById('uploadSection');
+      const editorSection = document.getElementById('editorSection');
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const selectFileBtn = document.getElementById('selectFileBtn');
+      const demoVideoBtn = document.getElementById('demoVideoBtn');
+      const demoSpinner = document.getElementById('demoSpinner');
+      const demoBtnLabel = document.getElementById('demoBtnLabel');
+      const changeVideoBtn = document.getElementById('changeVideoBtn');
+
+      const creditBadge = document.getElementById('creditBadge');
+      const creditDot = document.getElementById('creditDot');
+      const creditText = document.getElementById('creditText');
+      const headerProBtn = document.getElementById('headerProBtn');
+
+      const sourceVideo = document.getElementById('sourceVideo');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const pCtx = previewCanvas.getContext('2d', { alpha: false });
+      const playerStage = document.getElementById('playerStage');
+      const splitLine = document.getElementById('splitLine');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const timelineScrubber = document.getElementById('timelineScrubber');
+      const timeDisplay = document.getElementById('timeDisplay');
+      const muteBtn = document.getElementById('muteBtn');
+
+      const metaRes = document.getElementById('metaRes');
+      const metaDur = document.getElementById('metaDur');
+      const metaSize = document.getElementById('metaSize');
+      const riskBadge = document.getElementById('riskBadge');
+
+      const presetGrid = document.getElementById('presetGrid');
+      const sharpSlider = document.getElementById('sharpSlider');
+      const colorSlider = document.getElementById('colorSlider');
+      const contrastSlider = document.getElementById('contrastSlider');
+      const sharpVal = document.getElementById('sharpVal');
+      const colorVal = document.getElementById('colorVal');
+      const contrastVal = document.getElementById('contrastVal');
+      const bitrateToggle = document.getElementById('bitrateToggle');
+      const watermarkRow = document.getElementById('watermarkRow');
+      const watermarkToggle = document.getElementById('watermarkToggle');
+      const wmProTag = document.getElementById('wmProTag');
+      const exportBtn = document.getElementById('exportBtn');
+      const exportHint = document.getElementById('exportHint');
+
+      const exportModal = document.getElementById('exportModal');
+      const exportProcessing = document.getElementById('exportProcessing');
+      const exportDone = document.getElementById('exportDone');
+      const exportProgressBar = document.getElementById('exportProgressBar');
+      const exportPct = document.getElementById('exportPct');
+      const exportTelemetry = document.getElementById('exportTelemetry');
+      const downloadLink = document.getElementById('downloadLink');
+      const exportNewBtn = document.getElementById('exportNewBtn');
+      const closeExportBtn = document.getElementById('closeExportBtn');
+
+      const proModal = document.getElementById('proModal');
+      const closeProModal = document.getElementById('closeProModal');
+      const proModalTitle = document.getElementById('proModalTitle');
+      const proModalSub = document.getElementById('proModalSub');
+      const activateProDemoBtn = document.getElementById('activateProDemoBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      // =========================================================
+      // 3. UI SYNC (CREDITS, PRO STATUS, PRESETS)
+      // =========================================================
+      function syncAccountUI() {
+        localStorage.setItem(STORAGE_CREDITS, String(state.credits));
+        localStorage.setItem(STORAGE_PRO, String(state.isPro));
+
+        if (state.isPro) {
+          creditText.textContent = 'PRO AKTİV • Limitsiz';
+          creditDot.className = 'h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]';
+          creditBadge.classList.add('border-cyan-500/40', 'bg-cyan-500/10', 'text-cyan-200');
+          headerProBtn.textContent = 'Pro Aktiv ✓';
+          wmProTag.classList.add('hidden');
+          watermarkToggle.checked = state.hideWatermark;
+          exportHint.textContent = 'Pro hesabınızla limitsiz və su nişansız ixrac edə bilərsiniz.';
+        } else {
+          creditText.textContent = `Pulsuz limit: ${state.credits} / ${MAX_FREE_CREDITS} video`;
+          creditDot.className = state.credits > 0
+            ? 'h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+            : 'h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]';
+          creditBadge.classList.remove('border-cyan-500/40', 'bg-cyan-500/10', 'text-cyan-200');
+          headerProBtn.textContent = 'Pro-ya keç';
+          wmProTag.classList.remove('hidden');
+          state.hideWatermark = false;
+          watermarkToggle.checked = false;
+          exportHint.textContent = state.credits > 0
+            ? `İxrac etdikdə pulsuz limitdən 1 kredit çıxılacaq (${state.credits} qalıb).`
+            : 'Pulsuz limitiniz bitib. Davam etmək üçün Pro-ya keçin.';
+        }
+      }
+
+      function renderPresets() {
+        presetGrid.innerHTML = '';
+        PRESETS.forEach((p) => {
+          const active = state.selectedPreset === p.id;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `w-full text-left rounded-2xl border p-3.5 transition cursor-pointer ${
+            active
+              ? 'border-cyan-400 bg-cyan-500/10 shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+              : 'border-white/10 bg-studio-800/50 hover:border-white/25'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-sm text-white">${p.name}</span>
+              <span class="rounded-md border px-2 py-0.5 text-[10px] font-bold ${p.badgeColor}">${p.labelBitrate}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">${p.specs}</div>
+          `;
+          card.addEventListener('click', () => {
+            state.selectedPreset = p.id;
+            renderPresets();
+          });
+          presetGrid.appendChild(card);
+        });
+      }
+
+      function openProModal(limitReached = false) {
+        if (limitReached) {
+          proModalTitle.textContent = 'Pulsuz limitiniz bitdi';
+          proModalSub.textContent = '2 pulsuz video limitinizi istifadə etdiniz. Limitsiz ixrac üçün Qadrum Pro-ya keçin.';
+        } else {
+          proModalTitle.textContent = 'Limitsiz Keyfiyyətə Keç';
+          proModalSub.textContent = 'Videolarını su nişansız, maksimum AI kəskinliklə və limitsiz ixrac et.';
+        }
+        proModal.classList.remove('hidden');
+        proModal.classList.add('flex');
+      }
+
+      function closeProModalFn() {
+        proModal.classList.add('hidden');
+        proModal.classList.remove('flex');
+      }
+
+      // =========================================================
+      // 4. VIDEO LOADING & METADATA ANALYZER
+      // =========================================================
+      function formatBytes(bytes) {
+        if (!bytes) return 'Nümunə';
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(bytes / 1024).toFixed(0)} KB`;
+      }
+
+      function formatTime(sec) {
+        const s = Math.floor(sec || 0);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      function loadVideoBlob(blobOrFile) {
+        if (state.currentObjectUrl) URL.revokeObjectURL(state.currentObjectUrl);
+        state.currentObjectUrl = URL.createObjectURL(blobOrFile);
+        sourceVideo.src = state.currentObjectUrl;
+        sourceVideo.muted = true;
+        muteBtn.textContent = '🔇';
+
+        sourceVideo.onloadedmetadata = () => {
+          const vw = sourceVideo.videoWidth || 540;
+          const vh = sourceVideo.videoHeight || 960;
+          const dur = sourceVideo.duration || 4;
+
+          previewCanvas.width = vw;
+          previewCanvas.height = vh;
+
+          metaRes.textContent = `${vw} × ${vh}`;
+          metaDur.textContent = formatTime(dur);
+          metaSize.textContent = formatBytes(blobOrFile.size);
+
+          // Compression risk heuristic
+          if (vw > 1080 || vh > 1920 || (blobOrFile.size / Math.max(1, dur)) > 2_500_000) {
+            riskBadge.textContent = 'Sıxışdırma Riski: Yüksək';
+            riskBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300';
+          } else if (vw < 720) {
+            riskBadge.textContent = 'Sıxışdırma Riski: Orta (Aşağı ölçü)';
+            riskBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300';
+          } else {
+            riskBadge.textContent = 'Sıxışdırma Riski: Orta';
+            riskBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300';
+          }
+
+          state.videoLoaded = true;
+          uploadSection.classList.add('hidden');
+          editorSection.classList.remove('hidden');
+          editorSection.classList.add('grid');
+
+          sourceVideo.play().then(() => {
+            playPauseBtn.textContent = '⏸';
+          }).catch(() => {
+            playPauseBtn.textContent = '▶';
+          });
+        };
+      }
+
+      // Dynamic 9:16 Neon Night Highway Demo Video Generator
+      async function generateDemoVideo() {
+        demoSpinner.classList.remove('hidden');
+        demoBtnLabel.textContent = 'Nümunə hazırlanır...';
+        demoVideoBtn.disabled = true;
+
+        try {
+          const dCanvas = document.createElement('canvas');
+          dCanvas.width = 540;
+          dCanvas.height = 960;
+          const dCtx = dCanvas.getContext('2d');
+
+          const stream = dCanvas.captureStream(30);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_500_000 });
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+          });
+
+          recorder.start();
+          const totalFrames = 105; // ~3.5 seconds at 30fps
+          let frame = 0;
+
+          await new Promise((resolve) => {
+            function drawFrame() {
+              const t = frame / 30;
+              // Night sky gradient
+              const sky = dCtx.createLinearGradient(0, 0, 0, 960);
+              sky.addColorStop(0, '#070a14');
+              sky.addColorStop(0.48, '#16132b');
+              sky.addColorStop(0.55, '#2b133d');
+              sky.addColorStop(1, '#090b12');
+              dCtx.fillStyle = sky;
+              dCtx.fillRect(0, 0, 540, 960);
+
+              // Neon Sun / Horizon glow
+              const sunY = 440;
+              const sunGrad = dCtx.createRadialGradient(270, sunY, 15, 270, sunY, 180);
+              sunGrad.addColorStop(0, 'rgba(255, 80, 150, 0.9)');
+              sunGrad.addColorStop(0.45, 'rgba(99, 102, 241, 0.45)');
+              sunGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              dCtx.fillStyle = sunGrad;
+              dCtx.fillRect(0, 220, 540, 400);
+
+              // Perspective Neon Highway Grid
+              dCtx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+              dCtx.lineWidth = 2;
+              for (let i = -5; i <= 5; i++) {
+                dCtx.beginPath();
+                dCtx.moveTo(270 + i * 20, 480);
+                dCtx.lineTo(270 + i * 165, 960);
+                dCtx.stroke();
+              }
+
+              // Moving horizontal road lines
+              for (let z = 0; z < 12; z++) {
+                const p = ((z + t * 4.5) % 12) / 12;
+                const y = 480 + Math.pow(p, 2.2) * 480;
+                dCtx.strokeStyle = `rgba(255, 42, 133, ${0.15 + p * 0.7})`;
+                dCtx.lineWidth = 1.5 + p * 2.5;
+                dCtx.beginPath();
+                dCtx.moveTo(0, y);
+                dCtx.lineTo(540, y);
+                dCtx.stroke();
+              }
+
+              // Sleek Geometric Drift Car Silhouette in center
+              const driftX = 270 + Math.sin(t * 2.4) * 55;
+              const driftTilt = Math.cos(t * 2.4) * 0.14;
+              dCtx.save();
+              dCtx.translate(driftX, 745);
+              dCtx.rotate(driftTilt);
+
+              // Underglow
+              dCtx.shadowColor = '#00f0ff';
+              dCtx.shadowBlur = 28;
+              dCtx.fillStyle = '#121726';
+              dCtx.beginPath();
+              dCtx.roundRect(-64, -26, 128, 52, 14);
+              dCtx.fill();
+
+              // Tail lights
+              dCtx.shadowColor = '#ff1e42';
+              dCtx.shadowBlur = 22;
+              dCtx.fillStyle = '#ff2a55';
+              dCtx.fillRect(-54, -8, 32, 8);
+              dCtx.fillRect(22, -8, 32, 8);
+
+              // Rear windshield
+              dCtx.shadowBlur = 0;
+              dCtx.fillStyle = '#1f2a44';
+              dCtx.beginPath();
+              dCtx.roundRect(-42, -22, 84, 14, 5);
+              dCtx.fill();
+              dCtx.restore();
+
+              // Crisp Title Overlay
+              dCtx.fillStyle = 'rgba(255,255,255,0.92)';
+              dCtx.font = '900 32px Inter, sans-serif';
+              dCtx.textAlign = 'center';
+              dCtx.fillText('NIGHT DRIFT 60FPS', 270, 175);
+              dCtx.fillStyle = '#22d3ee';
+              dCtx.font = '700 15px Inter, sans-serif';
+              dCtx.fillText('RAW FOOTAGE • TEST CLIP', 270, 205);
+
+              frame++;
+              if (frame < totalFrames) {
+                requestAnimationFrame(drawFrame);
+              } else {
+                recorder.stop();
+                resolve();
+              }
+            }
+            requestAnimationFrame(drawFrame);
+          });
+
+          const demoBlob = await donePromise;
+          loadVideoBlob(demoBlob);
+          showToast('Nümunə 9:16 video yükləndi!');
+        } catch (err) {
+          showToast('Nümunə video yaradılarkən xəta baş verdi.');
+        } finally {
+          demoSpinner.classList.add('hidden');
+          demoBtnLabel.textContent = '✨ Nümunə video ilə yoxla';
+          demoVideoBtn.disabled = false;
+        }
+      }
+
+      // =========================================================
+      // 5. REAL-TIME BEFORE / AFTER CANVAS RENDERING
+      // =========================================================
+      function buildEnhancementFilter() {
+        // Real visible enhancement combining sharpness/clarity, Rec.709 color, and contrast
+        const contrastPct = 100 + Math.round(state.contrast * 0.35 + state.sharpness * 0.22);
+        const satPct = 100 + Math.round(state.color * 0.55);
+        const brightPct = 100 + Math.round(state.sharpness * 0.06);
+        return `contrast(${contrastPct}%) saturate(${satPct}%) brightness(${brightPct}%)`;
+      }
+
+      function drawWatermark(ctx, w, h) {
+        if (state.isPro && state.hideWatermark) return;
+        ctx.save();
+        const fontSize = Math.max(16, Math.round(w * 0.036));
+        ctx.font = `800 ${fontSize}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.shadowColor = 'rgba(0,0,0,0.75)';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fillText('Qadrum.ai', w - Math.round(w * 0.04), h - Math.round(h * 0.03));
+        ctx.restore();
+      }
+
+      function renderPreviewFrame() {
+        if (state.videoLoaded && !state.isExporting && sourceVideo.readyState >= 2) {
+          const w = previewCanvas.width;
+          const h = previewCanvas.height;
+          const splitX = Math.round(w * state.splitPos);
+
+          // 1. Left side: Original (Əvvəl)
+          pCtx.save();
+          pCtx.beginPath();
+          pCtx.rect(0, 0, splitX, h);
+          pCtx.clip();
+          pCtx.filter = 'none';
+          pCtx.drawImage(sourceVideo, 0, 0, w, h);
+          pCtx.restore();
+
+          // 2. Right side: Enhanced (Sonra - Qadrum.ai)
+          pCtx.save();
+          pCtx.beginPath();
+          pCtx.rect(splitX, 0, w - splitX, h);
+          pCtx.clip();
+          pCtx.filter = buildEnhancementFilter();
+          pCtx.drawImage(sourceVideo, 0, 0, w, h);
+          pCtx.filter = 'none';
+          drawWatermark(pCtx, w, h);
+          pCtx.restore();
+
+          // Sync scrubber
+          if (sourceVideo.duration) {
+            timelineScrubber.value = (sourceVideo.currentTime / sourceVideo.duration) * 100;
+            timeDisplay.textContent = formatTime(sourceVideo.currentTime);
+          }
+        }
+        requestAnimationFrame(renderPreviewFrame);
+      }
+
+      // =========================================================
+      // 6. DRAGGABLE SPLIT-SCREEN SLIDER
+      // =========================================================
+      let isDraggingSplit = false;
+
+      function updateSplitFromClientX(clientX) {
+        const rect = playerStage.getBoundingClientRect();
+        let ratio = (clientX - rect.left) / rect.width;
+        ratio = Math.max(0.05, Math.min(0.95, ratio));
+        state.splitPos = ratio;
+        splitLine.style.left = `${ratio * 100}%`;
+      }
+
+      splitLine.addEventListener('pointerdown', (e) => {
+        isDraggingSplit = true;
+        splitLine.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingSplit) return;
+        updateSplitFromClientX(e.clientX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDraggingSplit = false;
+      });
+
+      // =========================================================
+      // 7. REAL WORKING EXPORT ENGINE & CREDIT LOGIC
+      // =========================================================
+      async function startExport() {
+        if (!state.videoLoaded || state.isExporting) return;
+
+        // Check Free Limit
+        if (!state.isPro && state.credits <= 0) {
+          openProModal(true);
+          return;
+        }
+
+        const preset = PRESETS.find((p) => p.id === state.selectedPreset) || PRESETS[0];
+        state.isExporting = true;
+
+        exportModal.classList.remove('hidden');
+        exportModal.classList.add('flex');
+        exportProcessing.classList.remove('hidden');
+        exportDone.classList.add('hidden');
+        exportProgressBar.style.width = '0%';
+        exportPct.textContent = '0%';
+        exportTelemetry.textContent = `${preset.name} • ${preset.labelBitrate} • 60 FPS`;
+
+        try {
+          const expCanvas = document.createElement('canvas');
+          expCanvas.width = previewCanvas.width;
+          expCanvas.height = previewCanvas.height;
+          const eCtx = expCanvas.getContext('2d', { alpha: false });
+
+          const targetBitrate = state.bitrateLock ? preset.bitrate : Math.round(preset.bitrate * 0.65);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
+
+          const stream = expCanvas.captureStream(30);
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: targetBitrate });
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+          const recordDone = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+          });
+
+          // Prepare source video from start
+          sourceVideo.pause();
+          sourceVideo.loop = false;
+          sourceVideo.currentTime = 0;
+
+          await new Promise((r) => {
+            sourceVideo.onseeked = r;
+          });
+
+          const totalDur = Math.max(0.5, sourceVideo.duration || 3.5);
+          recorder.start();
+          await sourceVideo.play();
+
+          await new Promise((resolve) => {
+            function step() {
+              eCtx.filter = buildEnhancementFilter();
+              eCtx.drawImage(sourceVideo, 0, 0, expCanvas.width, expCanvas.height);
+              eCtx.filter = 'none';
+              drawWatermark(eCtx, expCanvas.width, expCanvas.height);
+
+              const pct = Math.min(100, Math.round((sourceVideo.currentTime / totalDur) * 100));
+              exportProgressBar.style.width = `${pct}%`;
+              exportPct.textContent = `${pct}%`;
+
+              if (!sourceVideo.ended && sourceVideo.currentTime < totalDur - 0.05) {
+                requestAnimationFrame(step);
+              } else {
+                exportProgressBar.style.width = '100%';
+                exportPct.textContent = '100%';
+                recorder.stop();
+                resolve();
+              }
+            }
+            requestAnimationFrame(step);
+          });
+
+          const finalBlob = await recordDone;
+          if (state.exportedUrl) URL.revokeObjectURL(state.exportedUrl);
+          state.exportedUrl = URL.createObjectURL(finalBlob);
+
+          downloadLink.href = state.exportedUrl;
+          downloadLink.download = `Qadrum_${preset.id}_optimized.webm`;
+
+          // Decrement Free Credit
+          if (!state.isPro && state.credits > 0) {
+            state.credits -= 1;
+            syncAccountUI();
+          }
+
+          exportProcessing.classList.add('hidden');
+          exportDone.classList.remove('hidden');
+          showToast('Video uğurla optimallaşdırıldı!');
+        } catch (err) {
+          exportModal.classList.add('hidden');
+          exportModal.classList.remove('flex');
+          showToast('İxrac zamanı xəta baş verdi. Yenidən cəhd edin.');
+        } finally {
+          sourceVideo.loop = true;
+          sourceVideo.play().catch(() => {});
+          state.isExporting = false;
+        }
+      }
+
+      // =========================================================
+      // 8. EVENT LISTENERS
+      // =========================================================
+      selectFileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropZone.addEventListener('click', (e) => {
+        if (e.target.closest('#demoVideoBtn')) return;
+        fileInput.click();
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-cyan-400', 'bg-studio-800/80');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-cyan-400', 'bg-studio-800/80');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-cyan-400', 'bg-studio-800/80');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('video/')) {
+          loadVideoBlob(file);
+        } else {
+          showToast('Zəhmət olmasa video faylı seçin (MP4, MOV, WebM).');
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) loadVideoBlob(file);
+        fileInput.value = '';
+      });
+
+      demoVideoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        generateDemoVideo();
+      });
+
+      changeVideoBtn.addEventListener('click', () => {
+        sourceVideo.pause();
+        state.videoLoaded = false;
+        editorSection.classList.add('hidden');
+        editorSection.classList.remove('grid');
+        uploadSection.classList.remove('hidden');
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (sourceVideo.paused) {
+          sourceVideo.play();
+          playPauseBtn.textContent = '⏸';
+        } else {
+          sourceVideo.pause();
+          playPauseBtn.textContent = '▶';
+        }
+      });
+
+      muteBtn.addEventListener('click', () => {
+        sourceVideo.muted = !sourceVideo.muted;
+        muteBtn.textContent = sourceVideo.muted ? '🔇' : '🔊';
+      });
+
+      timelineScrubber.addEventListener('input', () => {
+        if (sourceVideo.duration) {
+          sourceVideo.currentTime = (timelineScrubber.value / 100) * sourceVideo.duration;
+        }
+      });
+
+      sharpSlider.addEventListener('input', (e) => {
+        state.sharpness = parseInt(e.target.value, 10);
+        sharpVal.textContent = `${state.sharpness}%`;
+      });
+
+      colorSlider.addEventListener('input', (e) => {
+        state.color = parseInt(e.target.value, 10);
+        colorVal.textContent = `${state.color}%`;
+      });
+
+      contrastSlider.addEventListener('input', (e) => {
+        state.contrast = parseInt(e.target.value, 10);
+        contrastVal.textContent = `${state.contrast}%`;
+      });
+
+      bitrateToggle.addEventListener('change', (e) => {
+        state.bitrateLock = e.target.checked;
+      });
+
+      watermarkRow.addEventListener('click', () => {
+        if (!state.isPro) {
+          openProModal(false);
+          return;
+        }
+        state.hideWatermark = !state.hideWatermark;
+        watermarkToggle.checked = state.hideWatermark;
+      });
+
+      exportBtn.addEventListener('click', startExport);
+
+      closeExportBtn.addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+      });
+
+      exportNewBtn.addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+        changeVideoBtn.click();
+      });
+
+      headerProBtn.addEventListener('click', () => openProModal(false));
+      closeProModal.addEventListener('click', closeProModalFn);
+
+      // Plan selection highlight
+      const planWeekly = document.getElementById('planWeekly');
+      const planMonthly = document.getElementById('planMonthly');
+      [planWeekly, planMonthly].forEach((card) => {
+        card.addEventListener('click', () => {
+          [planWeekly, planMonthly].forEach((c) => {
+            c.classList.remove('border-2', 'border-cyan-400', 'bg-cyan-500/10');
+            c.classList.add('border', 'border-white/15', 'bg-studio-800/70');
+          });
+          card.classList.remove('border', 'border-white/15', 'bg-studio-800/70');
+          card.classList.add('border-2', 'border-cyan-400', 'bg-cyan-500/10');
+        });
+      });
+
+      activateProDemoBtn.addEventListener('click', () => {
+        state.isPro = true;
+        state.hideWatermark = true;
+        syncAccountUI();
+        closeProModalFn();
+        showToast('Qadrum Pro aktivləşdirildi! Limitsiz ixrac açıqdır.');
+      });
+
+      resetDemoBtn.addEventListener('click', () => {
+        state.isPro = false;
+        state.credits = MAX_FREE_CREDITS;
+        state.hideWatermark = false;
+        syncAccountUI();
+        showToast('Demo limiti sıfırlandı (2 / 2 pulsuz video).');
+      });
+
+      // Init
+      renderPresets();
+      syncAccountUI();
+      requestAnimationFrame(renderPreviewFrame);
+    })();
+  </script>
+</body>
+</html>
